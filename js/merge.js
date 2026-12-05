@@ -1,4 +1,4 @@
-import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=5';
+import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=6';
 
 const zone = $('#drop'), input = $('#file'), list = $('#list'), bar = $('#bar'), root = $('#tool');
 const mergeBtn = $('#merge'), addMore = $('#add-more'), clearBtn = $('#clear'), moreInput = $('#file-more');
@@ -36,8 +36,8 @@ function render() {
   bar.classList.toggle('hidden', !has);
   list.innerHTML = '';
   files.forEach((f, i) => list.appendChild(row(f, i)));
-  mergeBtn.disabled = files.length < 2;
-  mergeBtn.textContent = files.length < 2 ? 'Ajoutez au moins 2 fichiers' : `Fusionner ${files.length} fichiers`;
+  mergeBtn.disabled = files.length < 1;
+  mergeBtn.textContent = files.length === 1 ? 'Créer le PDF' : `Fusionner ${files.length} fichiers`;
 }
 
 function row(f, i) {
@@ -148,8 +148,8 @@ async function merge() {
     }
     out.setProducer('PDF Gratuit');
     const bytes = await out.save();
-    download(bytes, files.length ? baseName(files[0].name) + '-fusionne.pdf' : 'fusion.pdf');
-    showMessage(root, `Terminé ! Votre PDF de ${out.getPageCount()} pages a été téléchargé.`, 'success');
+    download(bytes, files.length ? baseName(files[0].name) + (files.length > 1 ? '-fusionne.pdf' : '.pdf') : 'fusion.pdf');
+    showMessage(root, `Terminé ! Votre PDF de ${out.getPageCount()} page${out.getPageCount() > 1 ? 's' : ''} a été téléchargé.`, 'success');
   } catch (e) {
     showMessage(root, friendlyPdfError(e));
   } finally {
