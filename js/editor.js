@@ -1,7 +1,7 @@
 // Moteur d'édition PDF partagé par « Signer » (body[data-mode=sign]) et « Modifier » (body[data-mode=edit]).
 // Les éléments sont stockés en points PDF (origine en haut à gauche de la page affichée) et dessinés à l'export avec pdf-lib.
-import { $, withTimeout, loadPdfjs, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=4';
-import { openSignatureModal, fileToPng } from './sigpad.js?v=4';
+import { $, withTimeout, loadPdfjs, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=5';
+import { openSignatureModal, fileToPng } from './sigpad.js?v=5';
 
 const MODE = document.body.dataset.mode === 'edit' ? 'edit' : 'sign';
 const root = $('#tool'), drop = $('#drop'), fileIn = $('#file'), ws = $('#workspace');
@@ -547,7 +547,7 @@ async function exportPdf() {
   }
   // supprimer les pages retirées (de la fin vers le début)
   [...pages].reverse().forEach((p) => { if (p.removed) doc.removePage(p.i); });
-  doc.setProducer('PDF Facile');
+  doc.setProducer('PDF Gratuit');
   return doc.save();
 }
 

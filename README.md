@@ -1,4 +1,4 @@
-# PDF Facile — outils PDF gratuits en français
+# PDF Gratuit — pdfgratuit.com
 
 Site statique (HTML/CSS/JS, aucun serveur nécessaire) : **fusionner**, **signer** et **modifier** des PDF.
 Tout est traité dans le navigateur avec [pdf-lib](https://pdf-lib.js.org) et [PDF.js](https://mozilla.github.io/pdf.js/) (copies locales dans `vendor/`).
@@ -12,9 +12,8 @@ Les modules JS exigent un serveur HTTP (pas `file://`) :
 Déposez le dossier tel quel sur Cloudflare Pages, Netlify, Vercel ou GitHub Pages (gratuit).
 
 ## À faire avant de publier
-1. Remplacer `https://www.example.com` (canonical, sitemap.xml, robots.txt) par votre domaine.
+1. Domaine : https://pdfgratuit.com (déjà renseigné dans canonical, sitemap.xml, robots.txt).
 2. Compléter `mentions-legales.html` et `confidentialite.html` (marqueurs entre crochets).
-3. Choisir un nom/logo définitif (« PDF Facile » est provisoire).
 
 ## Publicité
 Les emplacements sont les `<aside class="ad-slot">` (jamais dans la zone de travail).
@@ -26,4 +25,5 @@ Les emplacements sont les `<aside class="ad-slot">` (jamais dans la zone de trav
 - `js/merge.js` — fusion (PDF + images JPG/PNG), tri par glisser-déposer
 - `js/editor.js` — éditeur partagé : `signer-pdf.html` (mode sign) et `modifier-pdf.html` (mode edit)
 - `js/sigpad.js` — création de signature (dessiner / taper / importer)
-- Les pages HTML ont été générées puis sont éditables à la main.
+- Logo : `img/logo-mark.svg` et `img/favicon.svg`.
+- Les pages HTML sont éditables à la main.

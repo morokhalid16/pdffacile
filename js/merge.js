@@ -1,4 +1,4 @@
-import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=4';
+import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=5';
 
 const zone = $('#drop'), input = $('#file'), list = $('#list'), bar = $('#bar'), root = $('#tool');
 const mergeBtn = $('#merge'), addMore = $('#add-more'), clearBtn = $('#clear'), moreInput = $('#file-more');
@@ -146,7 +146,7 @@ async function merge() {
         page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
       }
     }
-    out.setProducer('PDF Facile');
+    out.setProducer('PDF Gratuit');
     const bytes = await out.save();
     download(bytes, files.length ? baseName(files[0].name) + '-fusionne.pdf' : 'fusion.pdf');
     showMessage(root, `Terminé ! Votre PDF de ${out.getPageCount()} pages a été téléchargé.`, 'success');
