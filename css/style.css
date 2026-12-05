@@ -211,5 +211,4 @@ body{background:radial-gradient(1100px 520px at 85% -120px,#e6e2ff 0,transparent
 
 /* Publicité : bloc réel, masqué s'il n'y a pas d'annonce */
 .ad-slot{border:0;background:none;min-height:0;display:block;max-width:970px;margin:28px auto;text-align:center;overflow:hidden}
-.ad-slot::before{content:"Publicité";display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#a7a4c2;margin-bottom:4px}
 .ad-slot:has(ins[data-ad-status="unfilled"]){display:none}
