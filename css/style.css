@@ -208,3 +208,8 @@ body{background:radial-gradient(1100px 520px at 85% -120px,#e6e2ff 0,transparent
 .legal h1{margin-top:0}.legal h2{margin-top:1.6em;font-size:1.2rem}
 .foot-links{display:flex;flex-direction:column;gap:6px}.foot-links strong{color:var(--ink);margin-bottom:2px}
 .foot-links a{text-decoration:none}.foot-links a:hover{color:var(--brand);text-decoration:underline}
+
+/* Publicité : bloc réel, masqué s'il n'y a pas d'annonce */
+.ad-slot{border:0;background:none;min-height:0;display:block;max-width:970px;margin:28px auto;text-align:center;overflow:hidden}
+.ad-slot::before{content:"Publicité";display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#a7a4c2;margin-bottom:4px}
+.ad-slot:has(ins[data-ad-status="unfilled"]){display:none}

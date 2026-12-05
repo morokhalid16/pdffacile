@@ -1,7 +1,7 @@
 // Moteur d'édition PDF partagé par « Signer » (body[data-mode=sign]) et « Modifier » (body[data-mode=edit]).
 // Les éléments sont stockés en points PDF (origine en haut à gauche de la page affichée) et dessinés à l'export avec pdf-lib.
-import { $, withTimeout, loadPdfjs, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=6';
-import { openSignatureModal, fileToPng } from './sigpad.js?v=6';
+import { $, withTimeout, loadPdfjs, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=7';
+import { openSignatureModal, fileToPng } from './sigpad.js?v=7';
 
 const MODE = document.body.dataset.mode === 'edit' ? 'edit' : 'sign';
 const root = $('#tool'), drop = $('#drop'), fileIn = $('#file'), ws = $('#workspace');
