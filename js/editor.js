@@ -42,6 +42,41 @@ let selected = null;
 let nextId = 1;
 const props = { color: '#111111', fs: 16, sw: 3, font: 'helv', bold: false, italic: false };
 
+// ---------- Historique (annuler / rétablir) ----------
+const hist = []; let hi = -1;
+const keyOf = (list) => JSON.stringify(list, (k, v) => (k === 'page' ? v.i : k === 'line' ? (v ? v.n : null) : k === 'orig' ? (v ? v.id : null) : v));
+function serialize() {
+  const list = items.map((it) => { const { el, ed, editing, ...c } = it; if (c.points) c.points = c.points.map((p) => [...p]); return c; });
+  return { list, key: keyOf(list) };
+}
+function commit() {
+  const s = serialize();
+  if (hi >= 0 && hist[hi].key === s.key) return;
+  hist.length = hi + 1; hist.push(s); hi++;
+  if (hist.length > 100) { hist.shift(); hi--; }
+  syncHistory();
+}
+function syncHistory() { pUndo.disabled = hi <= 0; pRedo.disabled = hi >= hist.length - 1; }
+function restore(n) {
+  if (n < 0 || n >= hist.length) return;
+  const ae = document.activeElement;
+  if (ae && ae.isContentEditable) ae.blur();
+  if (n === hi) return;
+  hi = Math.max(0, Math.min(hist.length - 1, n));
+  selected = null;
+  items.splice(0).forEach((it) => it.el && it.el.remove());
+  pages.forEach((p) => (p.lines || []).forEach((l) => { l.used = false; }));
+  hist[hi].list.forEach((c) => {
+    const it = { ...c, el: null }; if (c.points) it.points = c.points.map((p) => [...p]);
+    addItem(it);
+    if (it.line) it.line.used = true;
+  });
+  pages.forEach(layoutLines);
+  syncProps(); syncHistory();
+}
+const undo = () => restore(hi - 1), redo = () => restore(hi + 1);
+hist.push({ list: [], key: '[]' }); hi = 0;
+
 // ---------- Barre d'outils ----------
 const btns = {};
 LAYOUT.forEach((key) => {
@@ -54,14 +89,19 @@ LAYOUT.forEach((key) => {
 });
 bar.insertAdjacentHTML('beforeend', `
   <span class="sep"></span>
+  <button type="button" class="tool" id="p-undo" title="Annuler (Ctrl+Z)" disabled>↶ Annuler</button>
+  <button type="button" class="tool" id="p-redo" title="Rétablir (Ctrl+Maj+Z)" disabled>↷ Rétablir</button>
+  <span class="sep"></span>
   <label>Couleur <input type="color" id="p-color" value="#111111"></label>
   <label id="p-size-l">Taille <input type="number" id="p-size" min="4" max="200" value="16"></label>
   <button type="button" class="tool" id="p-b" aria-pressed="false" title="Gras"><b>G</b></button>
   <button type="button" class="tool" id="p-i" aria-pressed="false" title="Italique"><i>I</i></button>
-  <label id="p-font-l">Police <select id="p-font">${Object.entries(FONTS).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('')}</select></label>
+  <label id="p-font-l">Police <select id="p-font"><option value="orig" hidden>Police d'origine</option>${Object.entries(FONTS).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('')}</select></label>
   <button type="button" class="tool" id="p-del" disabled>🗑 Supprimer</button>`);
 const pB = $('#p-b'), pI = $('#p-i');
+const pUndo = $('#p-undo'), pRedo = $('#p-redo');
 const pColor = $('#p-color'), pSize = $('#p-size'), pFont = $('#p-font'), pDel = $('#p-del');
+pFont.value = 'helv';
 const imgPicker = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/png,image/jpeg,image/webp' });
 
 function chooseTool(key) {
@@ -104,7 +144,7 @@ function placeCentered(img, width) {
   const y = Math.max(0, Math.min(page.H - h, (cy - span.r.top) / k - h / 2));
   setTool('select', 'select');
   const it = addItem({ type: 'image', page, src: img.src, ratio: img.ratio, x, y, w, h });
-  select(it);
+  select(it); commit();
   hintEl.textContent = 'Faites glisser l’élément pour le placer où vous voulez ; tirez le point bleu pour le redimensionner.';
 }
 
@@ -133,6 +173,7 @@ function syncProps() {
   pDel.disabled = !selected;
   pSize.value = Math.round(selected ? (selected.type === 'pen' ? selected.sw : selected.fs) : tool === 'pen' ? props.sw : props.fs);
 }
+pColor.addEventListener('change', commit); pSize.addEventListener('change', commit);
 pColor.addEventListener('input', () => { props.color = pColor.value; if (selected && selected.type !== 'image') { selected.color = props.color; refresh(selected); } });
 pSize.addEventListener('input', () => {
   const v = Math.max(1, Number(pSize.value) || 1);
@@ -144,12 +185,17 @@ pSize.addEventListener('input', () => {
 const toggleStyle = (key) => () => {
   const tgt = selected && selected.type === 'text' ? selected : null;
   const v = !(tgt ? tgt[key] : props[key]);
-  props[key] = v; if (tgt) { tgt[key] = v; layout(tgt); }
-  syncProps();
+  props[key] = v; if (tgt) { tgt[key] = v; if (tgt.useOrig) { tgt.useOrig = false; pFont.value = tgt.font; } layout(tgt); }
+  syncProps(); commit();
 };
 pB.addEventListener('click', toggleStyle('bold')); pI.addEventListener('click', toggleStyle('italic'));
-pFont.addEventListener('change', () => { props.font = pFont.value; if (selected && selected.type === 'text') { selected.font = props.font; refresh(selected); } });
+pFont.addEventListener('change', () => {
+  if (pFont.value === 'orig') { if (selected && selected.orig) { selected.useOrig = true; refresh(selected); commit(); } return; }
+  props.font = pFont.value;
+  if (selected && selected.type === 'text') { selected.font = props.font; selected.useOrig = false; refresh(selected); commit(); }
+});
 pDel.addEventListener('click', () => selected && removeItem(selected));
+pUndo.addEventListener('click', undo); pRedo.addEventListener('click', redo);
 document.addEventListener('pointerdown', (e) => {
   if (!selected) return;
   if (e.target.closest('.item, .tline, .editor-bar, .modal-bg, .handle, svg')) return;
@@ -158,6 +204,12 @@ document.addEventListener('pointerdown', (e) => {
 document.addEventListener('keydown', (e) => {
   const ae = document.activeElement;
   const typing = ae && (ae.isContentEditable || /INPUT|SELECT|TEXTAREA/.test(ae.tagName));
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && /^[zy]$/i.test(e.key) && !(ae && ae.isContentEditable)) {
+    if (ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName) && ae.type !== 'color' && ae.type !== 'range') return;
+    e.preventDefault();
+    if (e.key.toLowerCase() === 'y' || e.shiftKey) redo(); else undo();
+    return;
+  }
   if (e.key === 'Escape') {
     if (typing && ae.isContentEditable) { ae.blur(); return; }   // fin de saisie : on garde l'outil actif
     setTool(MODE === 'edit' ? 'edittext' : 'select', MODE === 'edit' ? 'edittext' : 'select'); select(null);
@@ -176,7 +228,7 @@ async function openFile(file) {
     srcBytes = await readBytes(file);
     srcName = file.name;
     const pdfjs = pdfjsLib = await withTimeout(loadPdfjs(), 20000, 'Le lecteur PDF n’a pas pu être chargé. Rechargez la page avec Ctrl+Maj+R.');
-    pdfDoc = await withTimeout(pdfjs.getDocument({ data: srcBytes.slice() }).promise, 20000, "Impossible d'ouvrir ce PDF (le lecteur n'a pas démarré). Rechargez la page avec Ctrl+Maj+R ; si le problème persiste, votre serveur doit servir les fichiers .js correctement.");
+    pdfDoc = await withTimeout(pdfjs.getDocument({ data: srcBytes.slice(), fontExtraProperties: MODE === 'edit' }).promise, 20000, "Impossible d'ouvrir ce PDF (le lecteur n'a pas démarré). Rechargez la page avec Ctrl+Maj+R ; si le problème persiste, votre serveur doit servir les fichiers .js correctement.");
     drop.classList.add('hidden');
     ws.classList.remove('hidden');
     $('#file-name').textContent = file.name;
@@ -230,6 +282,7 @@ async function renderPage(page) {
 }
 function setHint() { hintEl.textContent = TOOLS[activeKey].hint + (activeKey === 'edittext' ? (hintEl.dataset.note || '') : ''); }
 
+const fontReg = {}; let fontSeq = 0;
 // ----- Détection des lignes de texte existantes (comme Sejda) -----
 async function detectLines(page, pg) {
   const vp = pg.getViewport({ scale: 1 });
@@ -241,7 +294,8 @@ async function detectLines(page, pg) {
     if (Math.abs(m[1]) > 0.01 || Math.abs(m[2]) > 0.01) continue;   // texte tourné : non géré
     const fs = Math.hypot(m[0], m[1]);
     if (fs < 3) continue;
-    raw.push({ str: t.str, x: m[4], base: m[5], w: t.width, fs, fontName: t.fontName, fam: (tc.styles[t.fontName] || {}).fontFamily || '' });
+    const stl = tc.styles[t.fontName] || {};
+    raw.push({ str: t.str, x: m[4], base: m[5], w: t.width, fs, fontName: t.fontName, fam: stl.fontFamily || '', asc: stl.ascent, desc: stl.descent });
   }
   const lines = [];
   let cur = null;
@@ -252,15 +306,19 @@ async function detectLines(page, pg) {
       cur.text += r.str; cur.x1 = r.x + r.w;
     } else {
       if (cur) lines.push(cur);
-      cur = { x: r.x, x1: r.x + r.w, base: r.base, fs: r.fs, text: r.str, fontName: r.fontName, fam: r.fam };
+      cur = { x: r.x, x1: r.x + r.w, base: r.base, fs: r.fs, text: r.str, fontName: r.fontName, fam: r.fam, asc: r.asc, desc: r.desc };
     }
   }
   if (cur) lines.push(cur);
-  page.lines = lines.filter((l) => l.text.trim()).map((l) => {
-    let bold = false, italic = false, fam = l.fam;
+  page.lines = lines.filter((l) => l.text.trim()).map((l, idx) => {
+    let bold = false, italic = false, fam = l.fam, orig = null;
     try {
       if (pg.commonObjs.has(l.fontName)) {
         const f = pg.commonObjs.get(l.fontName);
+        if (f.data && f.data.length && !f.missingFile && !f.isType3Font && f.loadedName) {
+          const a = Number(l.asc), d = Number(l.desc);
+          orig = fontReg[f.loadedName + '|' + page.i] || (fontReg[f.loadedName + '|' + page.i] = { id: ++fontSeq, css: f.loadedName, data: f.data, base: a > 0 && d <= 0 ? (1.2 - (a - d)) / 2 + a : 0.947 });
+        }
         const name = String(f.name || '');
         bold = !!f.bold || /bold|black|heavy|semibold/i.test(name);
         italic = !!f.italic || /italic|oblique/i.test(name);
@@ -269,7 +327,7 @@ async function detectLines(page, pg) {
       }
     } catch { /* police introuvable */ }
     const font = /mono|courier/i.test(fam) ? 'courier' : /serif/i.test(fam) && !/sans/i.test(fam) ? 'times' : 'helv';
-    return { x: l.x, w: l.x1 - l.x, base: l.base, fs: l.fs, text: l.text.replace(/\s+$/, ''), font, bold, italic, used: false };
+    return { n: page.i * 100000 + idx, x: l.x, w: l.x1 - l.x, base: l.base, fs: l.fs, text: l.text.replace(/\s+$/, ''), font, bold, italic, orig, used: false };
   });
   page.lines.forEach((ln) => {
     const el = document.createElement('div');
@@ -309,16 +367,17 @@ function editLine(page, ln) {
   ln.used = true; layoutLines(page);
   const { bg, fg } = sampleColors(page, ln);
   const b = lineBox(ln);
-  addItem({ type: 'rect', page, x: b.x, y: b.y, w: b.w, h: b.h, color: bg, blend: false, cover: true });
-  const it = addItem({ type: 'text', page, x: ln.x, y: ln.base - 0.947 * ln.fs, text: ln.text, fs: ln.fs, color: fg, font: ln.font, bold: ln.bold, italic: ln.italic });
-  select(it); startEdit(it);
+  addItem({ type: 'rect', page, x: b.x, y: b.y, w: b.w, h: b.h, color: bg, blend: false, cover: true, line: ln });
+  const it = addItem({ type: 'text', page, x: ln.x, y: ln.base - 0.947 * ln.fs, text: ln.text, fs: ln.fs, color: fg, font: ln.font, bold: ln.bold, italic: ln.italic, orig: ln.orig, useOrig: !!ln.orig, line: ln });
+  commit(); select(it); startEdit(it);
 }
 
 // ---------- Éléments ----------
 function addItem(it) { it.id = nextId++; items.push(it); build(it); layout(it); return it; }
-function removeItem(it) {
+function removeItem(it, record = true) {
   const n = items.indexOf(it); if (n >= 0) items.splice(n, 1);
   it.el.remove(); if (selected === it) select(null);
+  if (record) commit();
 }
 function select(it) {
   const prev = selected;
@@ -327,7 +386,7 @@ function select(it) {
   if (it) {
     it.el.classList.add('sel');
     if (it.type !== 'image') { pColor.value = it.color; props.color = it.color; }
-    if (it.type === 'text') pFont.value = it.font;
+    if (it.type === 'text') { pFont.querySelector('[value=orig]').hidden = !it.orig; pFont.value = it.useOrig ? 'orig' : it.font; }
   }
   if (prev && prev.type === 'pen' && prev.el) layout(prev);
   if (it && it.type === 'pen') layout(it);
@@ -354,9 +413,11 @@ function build(it) {
       ed.className = 'txt'; ed.textContent = it.text; ed.spellcheck = false;
       ed.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
       ed.addEventListener('blur', () => {
+        if (!items.includes(it)) return;
         it.editing = false; ed.contentEditable = 'false';
         it.text = ed.innerText.replace(/\n+$/, '');
-        if (!it.text.trim()) removeItem(it);
+        if (!it.text.trim()) removeItem(it, false);
+        commit();
       });
       el.appendChild(ed); it.ed = ed;
     }
@@ -383,8 +444,11 @@ function layout(it) {
   }
   el.style.left = it.x * k + 'px'; el.style.top = it.y * k + 'px';
   if (it.type === 'text') {
-    el.style.fontSize = it.fs * k + 'px'; el.style.fontFamily = FONTS[it.font].css; el.style.color = it.color; el.style.fontFamily = FONTS[it.font].css;
-    el.style.fontWeight = it.bold ? '700' : '400'; el.style.fontStyle = it.italic ? 'italic' : 'normal';
+    const og = it.useOrig && it.orig;
+    el.style.fontSize = it.fs * k + 'px'; el.style.color = it.color;
+    el.style.fontFamily = (og ? `"${it.orig.css}", ` : '') + FONTS[it.font].css;
+    el.style.fontWeight = !og && it.bold ? '700' : '400'; el.style.fontStyle = !og && it.italic ? 'italic' : 'normal';
+    if (og) el.style.top = (it.y - (it.orig.base - 0.947) * it.fs) * k + 'px';
   } else {
     el.style.width = it.w * k + 'px'; el.style.height = it.h * k + 'px';
     if (it.type === 'rect') {
@@ -411,6 +475,7 @@ function startDrag(e, it) {
   };
   const up = () => {
     el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+    if (moved) commit();
     if (!moved && it.type === 'text') startEdit(it);
   };
   el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
@@ -428,7 +493,7 @@ function startResize(e, it, h) {
     else if (it.type === 'text') { it.fs = Math.max(6, Math.min(200, s.fs + dx * 0.25)); pSize.value = Math.round(it.fs); }
     layout(it);
   };
-  const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); };
+  const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); commit(); };
   h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
 }
 
@@ -459,7 +524,7 @@ function bindOverlay(page) {
       const text = tool === 'date' ? new Date().toLocaleDateString('fr-FR') : '';
       const fs = Math.max(props.fs, 6);
       const it = addItem({ type: 'text', page, x, y: y - fs * 0.6, text, fs, color: props.color, font: props.font, bold: props.bold, italic: props.italic });
-      if (tool === 'date') { setTool('select', 'select'); select(it); } else { select(it); startEdit(it); }
+      if (tool === 'date') { setTool('select', 'select'); select(it); commit(); } else { select(it); startEdit(it); }
       return;
     }
     if (tool === 'whiteout' || tool === 'highlight' || tool === 'rect') {
@@ -469,7 +534,7 @@ function bindOverlay(page) {
       const mv = (ev) => { const [px, py] = toPts(ev, page); it.x = Math.min(x, px); it.y = Math.min(y, py); it.w = Math.abs(px - x); it.h = Math.abs(py - y); layout(it); };
       const up = () => {
         ov.removeEventListener('pointermove', mv); ov.removeEventListener('pointerup', up); ov.removeEventListener('pointercancel', up);
-        if (it.w < 4 || it.h < 4) removeItem(it); else select(it);
+        if (it.w < 4 || it.h < 4) removeItem(it, false); else { select(it); commit(); }
       };
       ov.addEventListener('pointermove', mv); ov.addEventListener('pointerup', up); ov.addEventListener('pointercancel', up);
       return;
@@ -479,7 +544,7 @@ function bindOverlay(page) {
       const it = addItem({ type: 'pen', page, points: [[x, y], [x + 0.01, y]], color: props.color, sw: props.sw });
       ov.setPointerCapture(e.pointerId);
       const mv = (ev) => { it.points.push(toPts(ev, page)); layout(it); };
-      const up = () => { ov.removeEventListener('pointermove', mv); ov.removeEventListener('pointerup', up); ov.removeEventListener('pointercancel', up); };
+      const up = () => { ov.removeEventListener('pointermove', mv); ov.removeEventListener('pointerup', up); ov.removeEventListener('pointercancel', up); commit(); };
       ov.addEventListener('pointermove', mv); ov.addEventListener('pointerup', up); ov.addEventListener('pointercancel', up);
     }
   });
@@ -505,6 +570,13 @@ async function normalizePage(doc, index) {
   return np;
 }
 
+function loadFontkit() {
+  if (window.fontkit) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'vendor/fontkit.umd.min.js';
+    sc.onload = res; sc.onerror = () => rej(new Error('fontkit')); document.head.appendChild(sc);
+  });
+}
 function safeText(font, s) {
   const set = new Set(font.getCharacterSet());
   return [...s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ')].map((ch) => (set.has(ch.codePointAt(0)) ? ch : '?')).join('');
@@ -515,7 +587,17 @@ async function exportPdf() {
   const doc = await PDFDocument.load(srcBytes.slice());
   const keep = pages.filter((p) => !p.removed);
   if (!keep.length) throw new Error('Gardez au moins une page.');
-  const fontCache = {};
+  const fontCache = {}, origCache = {};
+  let needOrig = items.some((it) => it.type === 'text' && it.useOrig && it.orig);
+  if (needOrig) { try { await loadFontkit(); doc.registerFontkit(window.fontkit); } catch { needOrig = false; } }
+  const getOrig = async (it) => {
+    if (!needOrig || !it.useOrig || !it.orig) return null;
+    const o = it.orig;
+    if (!(o.id in origCache)) {
+      try { origCache[o.id] = { font: await doc.embedFont(o.data, { subset: true }), fk: window.fontkit.create(o.data) }; } catch { origCache[o.id] = null; }
+    }
+    return origCache[o.id];
+  };
   const getFont = async (it) => { const key = it.font + (it.bold ? 'b' : '') + (it.italic ? 'i' : ''); return fontCache[key] || (fontCache[key] = await doc.embedFont(StandardFonts[FONTS[it.font].std[(it.bold ? 1 : 0) + (it.italic ? 2 : 0)]])); };
 
   for (const p of pages) {
@@ -537,11 +619,26 @@ async function exportPdf() {
           page.drawLine({ start: { x: a[0] * sx, y: ph - a[1] * sy }, end: { x: b[0] * sx, y: ph - b[1] * sy }, thickness: it.sw * sx, color: hex(it.color), lineCap: LineCapStyle.Round });
         }
       } else if (it.type === 'text') {
-        const font = await getFont(it);
-        it.text.split('\n').forEach((line, n) => {
-          if (!line) return;
-          page.drawText(safeText(font, line), { x: it.x * sx, y: ph - (it.y + 0.947 * it.fs + n * 1.2 * it.fs) * sy, size: it.fs * sy, font, color: hex(it.color) });
-        });
+        const font = await getFont(it), og = await getOrig(it);
+        const lines = it.text.split('\n');
+        for (let n = 0; n < lines.length; n++) {
+          const line = lines[n];
+          if (!line) continue;
+          const y = ph - (it.y + 0.947 * it.fs + n * 1.2 * it.fs) * sy, size = it.fs * sy;
+          if (!og) { page.drawText(safeText(font, line), { x: it.x * sx, y, size, font, color: hex(it.color) }); continue; }
+          // police d'origine : mot par mot, avec repli sur une police standard pour les caractères absents du PDF
+          let x = it.x * sx;
+          const spaceW = og.fk.hasGlyphForCodePoint(32) ? og.font.widthOfTextAtSize(' ', size) : font.widthOfTextAtSize(' ', size);
+          for (const word of line.split(' ')) {
+            if (word) {
+              const ok = [...word].every((ch) => og.fk.hasGlyphForCodePoint(ch.codePointAt(0)));
+              const f = ok ? og.font : font, t = ok ? word : safeText(font, word);
+              page.drawText(t, { x, y, size, font: f, color: hex(it.color) });
+              x += f.widthOfTextAtSize(t, size);
+            }
+            x += spaceW;
+          }
+        }
       }
     }
   }
