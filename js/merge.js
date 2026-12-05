@@ -1,4 +1,4 @@
-import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=7';
+import { $, loadPdfjs, formatSize, readBytes, download, showMessage, friendlyPdfError, setupDropzone, baseName } from './common.js?v=9';
 
 const zone = $('#drop'), input = $('#file'), list = $('#list'), bar = $('#bar'), root = $('#tool');
 const mergeBtn = $('#merge'), addMore = $('#add-more'), clearBtn = $('#clear'), moreInput = $('#file-more');
