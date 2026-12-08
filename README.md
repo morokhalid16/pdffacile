@@ -27,3 +27,6 @@ Les emplacements sont les `<aside class="ad-slot">` (jamais dans la zone de trav
 - `js/sigpad.js` — création de signature (dessiner / taper / importer)
 - Logo : `img/logo-mark.svg` et `img/favicon.svg`.
 - Les pages HTML sont éditables à la main.
+
+## Générateur
+Les pages HTML sont générées : ne les éditez pas à la main. Pour ajouter un guide : ajouter une entrée dans `generator/guides-data.mjs`, puis `node generator/gen.mjs` à la racine du dépôt.

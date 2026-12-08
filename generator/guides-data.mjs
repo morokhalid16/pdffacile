@@ -1,0 +1,404 @@
+// Contenu des guides (français). Chaque guide : { file, title, desc, h1, lead, tool: [href, label], sections: [{id,h2,html}], faq: [[q,a]], related: [files] }
+export const GUIDES = [
+{
+  file: 'guide-signer-contrat-location-pdf.html',
+  short: 'Signer un contrat de location en PDF',
+  title: 'Comment signer un contrat de location en PDF (gratuit, sans imprimer)',
+  desc: "Signer un bail ou un contrat de location en PDF depuis votre ordinateur ou téléphone : étapes, validité de la signature électronique, parapher les pages et faire signer l'autre partie.",
+  h1: 'Comment signer un contrat de location en PDF',
+  lead: "Vous avez reçu un bail à signer et vous n'avez ni imprimante ni scanner ? Voici comment le signer en quelques minutes, directement depuis votre navigateur, et ce qu'il faut savoir sur la valeur de cette signature.",
+  tool: ['signer-pdf.html', 'Signer mon contrat maintenant'],
+  sections: [
+    { id: 'valable', h2: 'Un contrat de location signé en PDF est-il valable ?', html: `
+      <p>Oui, la signature électronique est reconnue en France : le Code civil admet qu'un acte puisse être signé sous forme électronique, et le règlement européen eIDAS définit plusieurs niveaux de signature. Pour un contrat de location entre particuliers, on voit couramment :</p>
+      <ul>
+        <li><strong>La signature électronique « simple »</strong> : votre signature manuscrite dessinée ou insérée sur le PDF. C'est ce que permet cet outil. Elle est pratique et largement utilisée pour des documents courants.</li>
+        <li><strong>La signature « avancée » ou « qualifiée »</strong> : réalisée via un prestataire de confiance (Yousign, DocuSign, etc.) qui vérifie l'identité des signataires et produit un certificat. Elle offre une force probante renforcée.</li>
+      </ul>
+      <p>Avec une signature simple, en cas de désaccord, c'est à celui qui s'en prévaut de démontrer qu'elle est fiable (échanges d'e-mails, copies, témoins de l'accord…). Si l'enjeu est important ou si une partie l'exige, passez par un prestataire. Pour un acte aux exigences particulières (par exemple un acte de cautionnement), renseignez-vous sur les mentions obligatoires avant de signer. Ce guide est informatif et ne remplace pas un conseil juridique.</p>` },
+    { id: 'etapes', h2: 'Signer le contrat en 5 étapes', html: `
+      <ol>
+        <li><strong>Relisez tout le contrat</strong> : durée, loyer, charges, dépôt de garantie, état des lieux, clauses particulières. Une fois signé, il engage les deux parties.</li>
+        <li>Ouvrez l'outil <a href="signer-pdf.html">Signer un PDF</a> et choisissez votre fichier. Il reste sur votre appareil : rien n'est envoyé.</li>
+        <li><strong>Créez votre signature</strong> : dessinez-la avec la souris ou le doigt, tapez votre nom avec une police manuscrite, ou importez une photo de votre signature.</li>
+        <li><strong>Placez-la</strong> au bon endroit, dans la case « Le locataire » ou « Le bailleur », puis ajustez sa taille. Utilisez l'outil « Date » et « Texte » pour compléter « Fait à… le… » et les mentions demandées.</li>
+        <li>Cliquez sur « Télécharger le PDF signé » et conservez le fichier.</li>
+      </ol>` },
+    { id: 'parapher', h2: 'Faut-il parapher chaque page ?', html: `
+      <p>De nombreux contrats prévoient que chaque page soit paraphée, c'est-à-dire marquée de vos initiales, afin de prouver que les deux parties ont lu l'ensemble du document. Si c'est demandé, ajoutez vos initiales en bas de chaque page : l'outil de signature permet de coller la même signature (ou de taper vos initiales avec l'outil « Texte ») sur chaque page. Mentionnez aussi le nombre de pages, par exemple « Page 3 / 12 », si le contrat le demande.</p>` },
+    { id: 'autre-partie', h2: 'Faire signer l\'autre partie', html: `
+      <p>Plusieurs méthodes fonctionnent bien :</p>
+      <ul>
+        <li><strong>Chacun signe le même PDF à son tour</strong> : vous signez, vous envoyez le fichier à l'autre partie, qui l'ouvre dans le même outil et ajoute sa signature à sa place. Le PDF final contient les deux signatures.</li>
+        <li><strong>Deux exemplaires séparés</strong> : chacun signe sa copie, puis vous échangez les fichiers. Gardez bien les deux versions.</li>
+      </ul>
+      <p>Envoyez le document par e-mail en précisant clairement l'objet (« Bail signé – adresse du logement »), et conservez l'e-mail comme preuve de la date d'envoi.</p>` },
+    { id: 'conseils', h2: 'Nos conseils avant d\'envoyer', html: `
+      <ul>
+        <li><strong>Vérifiez le PDF final</strong> en l'ouvrant : la signature est-elle lisible, bien placée, sans masquer du texte ?</li>
+        <li><strong>Gardez une copie</strong> du contrat signé, sur votre ordinateur et dans un espace sécurisé.</li>
+        <li><strong>Ne signez jamais un document incomplet</strong> (cases vides, montants manquants).</li>
+        <li>Si le fichier est lourd à envoyer, utilisez l'outil <a href="compresser-pdf.html">Compresser un PDF</a>.</li>
+        <li>Pour joindre les justificatifs du dossier, regroupez-les avec <a href="fusionner-pdf.html">Fusionner des PDF</a>.</li>
+      </ul>` },
+  ],
+  faq: [
+    ['Puis-je signer un bail depuis mon téléphone ?', "Oui. Ouvrez l'outil dans le navigateur de votre téléphone, choisissez le PDF et dessinez votre signature avec le doigt. Voir notre page « Signer un PDF sur téléphone »."],
+    ['Ma signature dessinée à la souris est-elle valable ?', "C'est une signature électronique simple : elle est reconnue, mais sa force probante dépend du contexte. Pour un enjeu important, privilégiez un prestataire de signature électronique."],
+    ['Mon contrat est-il envoyé sur un serveur ?', "Non. Le document est traité uniquement dans votre navigateur et ne quitte pas votre appareil."],
+    ['Peut-on signer en plusieurs endroits du contrat ?', "Oui : vous pouvez placer autant de signatures, initiales, dates et textes que nécessaire sur toutes les pages."],
+  ],
+  related: ['guide-signer-pdf-sans-imprimer.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-fusionner-cv-lettre-motivation-pdf.html',
+  short: 'Fusionner CV et lettre de motivation en un seul PDF',
+  title: 'Comment fusionner son CV et sa lettre de motivation en un seul PDF',
+  desc: "Regrouper un CV et une lettre de motivation (et vos diplômes) dans un seul fichier PDF : étapes, ordre conseillé, nom du fichier, poids idéal et erreurs à éviter.",
+  h1: 'Fusionner son CV et sa lettre de motivation en un seul PDF',
+  lead: "Beaucoup de sites d'emploi et de formulaires de candidature n'acceptent qu'un seul fichier. Voici comment réunir votre CV, votre lettre de motivation et, si besoin, vos diplômes dans un PDF propre, léger et facile à lire par les recruteurs.",
+  tool: ['fusionner-pdf.html', 'Fusionner mes documents'],
+  sections: [
+    { id: 'pourquoi', h2: 'Pourquoi un seul fichier ?', html: `
+      <ul>
+        <li><strong>Moins de risque d'oubli</strong> : le recruteur reçoit tout d'un coup, dans le bon ordre.</li>
+        <li><strong>Un seul champ de dépôt</strong> sur de nombreux sites de candidature.</li>
+        <li><strong>Plus pro</strong> : un document unique nommé proprement fait meilleure impression que trois pièces jointes disparates.</li>
+      </ul>
+      <p>Si l'offre demande explicitement deux fichiers séparés, respectez cette consigne : ne fusionnez que lorsque c'est possible ou demandé.</p>` },
+    { id: 'etapes', h2: 'Fusionner en 4 étapes', html: `
+      <ol>
+        <li>Exportez votre CV et votre lettre en <strong>PDF</strong> depuis Word, Google Docs ou Canva (« Fichier > Télécharger / Enregistrer sous > PDF »).</li>
+        <li>Ouvrez l'outil <a href="fusionner-pdf.html">Fusionner des PDF</a> et ajoutez les fichiers. Vous pouvez aussi ajouter des images (JPG, PNG), par exemple la photo d'un diplôme.</li>
+        <li><strong>Glissez les fichiers</strong> dans l'ordre voulu.</li>
+        <li>Cliquez sur « Fusionner » : le PDF final se télécharge. Vos fichiers ne quittent pas votre appareil.</li>
+      </ol>` },
+    { id: 'ordre', h2: 'Quel ordre choisir ?', html: `
+      <p>L'ordre le plus courant est : <strong>lettre de motivation</strong>, puis <strong>CV</strong>, puis éventuellement diplômes ou attestations. Certains préfèrent le CV en premier pour les métiers très techniques : l'essentiel est que le recruteur trouve rapidement ce qu'il cherche. Placez les pièces complémentaires à la fin.</p>` },
+    { id: 'nom', h2: 'Nom et poids du fichier', html: `
+      <ul>
+        <li><strong>Nom clair</strong> : <code>Prenom-Nom-CV-Lettre.pdf</code> plutôt que <code>document_final_v3.pdf</code>. Évitez les accents et les espaces si possible.</li>
+        <li><strong>Poids</strong> : visez moins de 2 à 5 Mo. Beaucoup de sites limitent la taille des fichiers.</li>
+        <li>Si le PDF est trop lourd (photos, diplômes scannés), passez par <a href="compresser-pdf.html">Compresser un PDF</a>.</li>
+      </ul>` },
+    { id: 'erreurs', h2: 'Erreurs à éviter', html: `
+      <ul>
+        <li><strong>Compresser un CV en « forte » ?</strong> Cette option transforme les pages en images : le texte n'est plus sélectionnable. Or certains logiciels de recrutement lisent le texte de votre PDF. Pour un CV, préférez la compression légère ou gardez le fichier tel quel.</li>
+        <li><strong>Photographier son CV</strong> au lieu d'exporter un vrai PDF : la qualité baisse et le texte n'est pas lisible par les robots.</li>
+        <li><strong>Laisser des pages blanches</strong> : vérifiez le PDF final et retirez les pages inutiles avec <a href="supprimer-page-pdf.html">Supprimer une page</a>.</li>
+        <li><strong>Oublier de relire</strong> la lettre : une faute dans le nom de l'entreprise est très pénalisante.</li>
+      </ul>` },
+  ],
+  faq: [
+    ['Puis-je ajouter mon diplôme pris en photo ?', "Oui. L'outil accepte les images JPG et PNG : chacune devient une page du PDF, ajustée au format A4."],
+    ['Combien de pages doit faire le PDF final ?', "Un CV tient généralement sur une page, une lettre sur une page. Avec les pièces complémentaires, restez sur quelques pages pour que le recruteur ne s'y perde pas."],
+    ['Le fichier est-il envoyé à un serveur ?', "Non, la fusion se fait dans votre navigateur. Votre CV, qui contient vos données personnelles, reste sur votre appareil."],
+  ],
+  related: ['guide-reduire-taille-pdf-email.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-signer-pdf-sans-imprimer.html'],
+},
+{
+  file: 'guide-reduire-taille-pdf-email.html',
+  short: 'Réduire la taille d\'un PDF pour l\'envoyer par e-mail',
+  title: "Comment réduire la taille d'un PDF pour l'envoyer par e-mail",
+  desc: "Votre PDF est trop lourd pour un e-mail ? Méthodes pour le compresser sans le rendre illisible : compression légère ou forte, scan, photos, et alternatives (lien de partage).",
+  h1: "Réduire la taille d'un PDF pour l'envoyer par e-mail",
+  lead: "« Le fichier est trop volumineux. » Ce message arrive souvent avec des PDF contenant des photos ou des scans. Voici comment alléger votre document, quelle méthode choisir, et quoi faire si ça ne suffit pas.",
+  tool: ['compresser-pdf.html', 'Compresser mon PDF'],
+  sections: [
+    { id: 'limites', h2: 'Quelle taille maximale pour un e-mail ?', html: `
+      <p>Chaque messagerie impose une limite aux pièces jointes, généralement comprise entre <strong>10 et 25 Mo</strong> selon le service. Les messageries professionnelles sont parfois plus strictes. De plus, une pièce jointe est encodée avant l'envoi, ce qui l'alourdit un peu : visez donc <strong>moins de la moitié</strong> de la limite si vous avez plusieurs fichiers. Vérifiez la limite de votre service ou celle de votre destinataire.</p>` },
+    { id: 'pourquoi-lourd', h2: 'Pourquoi un PDF est-il si lourd ?', html: `
+      <ul>
+        <li><strong>Des photos en haute résolution</strong>, souvent bien au-delà de ce qui est utile à l'écran ou à l'impression.</li>
+        <li><strong>Un document scanné</strong> : chaque page est une grande image, ce qui donne vite plusieurs dizaines de Mo.</li>
+        <li><strong>Des polices et objets intégrés</strong> en grand nombre (plus rare).</li>
+      </ul>
+      <p>Un PDF qui ne contient que du texte pèse en général très peu : s'il est lourd, il y a presque toujours des images.</p>` },
+    { id: 'methodes', h2: 'Deux méthodes de compression', html: `
+      <p>Avec l'outil <a href="compresser-pdf.html">Compresser un PDF</a>, vous avez le choix :</p>
+      <ul>
+        <li><strong>Compression légère</strong> : le fichier est réécrit de façon optimisée. Le texte reste sélectionnable et rien n'est dégradé, mais le gain est parfois modeste.</li>
+        <li><strong>Compression forte</strong> : chaque page est convertie en image JPEG de qualité réduite, au niveau Haute, Moyenne ou Basse. Le gain est souvent spectaculaire sur les scans et les documents illustrés, mais le texte n'est plus sélectionnable ni recherchable.</li>
+      </ul>
+      <p>Commencez par la légère. Si ça ne suffit pas, essayez la forte en qualité « Haute » ou « Moyenne » et comparez les tailles avant/après affichées.</p>` },
+    { id: 'autres', h2: 'Autres moyens d\'alléger un PDF', html: `
+      <ul>
+        <li><strong>Supprimer les pages inutiles</strong> (pages blanches, annexes) avec l'outil <a href="supprimer-page-pdf.html">Supprimer une page</a>.</li>
+        <li><strong>Scanner à une résolution plus basse</strong> : 150 dpi suffisent pour lire un document ; 300 dpi n'est utile que pour les petits caractères ou l'archivage.</li>
+        <li><strong>Découper en plusieurs envois</strong> : envoyez le document en deux e-mails.</li>
+        <li><strong>Utiliser un lien de partage</strong> (cloud, transfert de fichiers) au lieu d'une pièce jointe.</li>
+      </ul>` },
+    { id: 'attention', h2: 'À vérifier avant d\'envoyer', html: `
+      <ul>
+        <li>Ouvrez le fichier compressé et <strong>vérifiez la lisibilité</strong>, surtout des petits caractères et des chiffres.</li>
+        <li><strong>Gardez l'original</strong> : la compression forte est irréversible.</li>
+        <li>Pour un CV ou un document que des logiciels doivent lire, évitez la compression forte (le texte devient une image).</li>
+      </ul>` },
+  ],
+  faq: [
+    ['La compression abîme-t-elle mon PDF ?', "La compression légère ne change pas le contenu. La forte réduit la qualité des pages : le niveau « Haute » reste très lisible, « Basse » est réservé aux fichiers où le poids prime."],
+    ['Pourquoi mon PDF ne diminue-t-il pas ?', "S'il ne contient que du texte, il est déjà léger. Les gros fichiers sont surtout des scans ou des photos : la compression forte y est efficace."],
+    ['Mon document est-il envoyé à un serveur pour être compressé ?', "Non. La compression se fait dans votre navigateur, sur votre appareil."],
+  ],
+  related: ['guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-signer-pdf-sans-imprimer.html'],
+},
+{
+  file: 'guide-remplir-formulaire-administratif-pdf.html',
+  short: 'Remplir un formulaire administratif (CERFA) en PDF',
+  title: 'Comment remplir un formulaire administratif (CERFA) en PDF',
+  desc: "Remplir un formulaire PDF administratif sans l'imprimer : cases à compléter, texte, cases à cocher, date et signature. Conseils pour éviter les erreurs de dépôt.",
+  h1: 'Remplir un formulaire administratif en PDF',
+  lead: "Demande d'attestation, dossier, déclaration… Beaucoup de formulaires officiels existent en PDF. Voici comment les remplir directement sur ordinateur ou téléphone, sans imprimer, puis les signer et les envoyer.",
+  tool: ['remplir-formulaire-pdf.html', 'Remplir mon formulaire'],
+  sections: [
+    { id: 'trouver', h2: 'Récupérer le bon formulaire', html: `
+      <p>Téléchargez toujours le formulaire depuis le <strong>site officiel</strong> de l'administration concernée (par exemple service-public.fr ou le site de l'organisme). Vérifiez qu'il s'agit de la dernière version : un formulaire périmé peut être refusé. Méfiez-vous des sites tiers qui proposent des « formulaires » payants.</p>` },
+    { id: 'types', h2: 'Formulaire interactif ou non ?', html: `
+      <ul>
+        <li><strong>Interactif</strong> : le PDF contient des champs que votre lecteur PDF vous laisse remplir.</li>
+        <li><strong>Non interactif</strong> (cas fréquent, notamment pour les documents scannés) : il n'y a pas de champs. On écrit alors le texte « par-dessus » les cases.</li>
+      </ul>
+      <p>Notre outil fonctionne dans les deux cas pour <strong>ajouter du texte à n'importe quel endroit</strong>. Si le formulaire est interactif, il reste utile pour ajouter une date, une signature ou des mentions manquantes.</p>` },
+    { id: 'etapes', h2: 'Remplir le formulaire en 5 étapes', html: `
+      <ol>
+        <li>Ouvrez <a href="remplir-formulaire-pdf.html">l'outil de remplissage</a> et choisissez votre PDF (il reste sur votre appareil).</li>
+        <li>Choisissez l'outil <strong>Texte</strong>, cliquez dans chaque case, tapez, puis ajustez la taille de police pour qu'elle tienne dans la case.</li>
+        <li>Pour une <strong>case à cocher</strong>, tapez un « X » dans la case avec l'outil Texte, ou dessinez une coche avec l'outil Dessin.</li>
+        <li>Ajoutez la <strong>date</strong> avec l'outil « Date » et votre <strong>signature</strong> avec l'outil « Signature ».</li>
+        <li>Relisez tout, puis téléchargez le PDF rempli.</li>
+      </ol>` },
+    { id: 'verifier', h2: 'Avant de déposer ou d\'envoyer', html: `
+      <ul>
+        <li><strong>Relisez chaque champ</strong> : numéros, dates, orthographe des noms. Une erreur peut retarder votre dossier.</li>
+        <li>Vérifiez que <strong>toutes les pièces demandées</strong> sont jointes (pièce d'identité, justificatifs…). Pour les regrouper, utilisez <a href="fusionner-pdf.html">Fusionner des PDF</a> ou <a href="jpg-en-pdf.html">JPG en PDF</a> pour les photos.</li>
+        <li><strong>Respectez le mode de dépôt demandé</strong> : certains organismes exigent leur service en ligne ou un envoi par courrier et n'acceptent pas un simple e-mail.</li>
+        <li>Gardez une copie de ce que vous envoyez.</li>
+      </ul>` },
+    { id: 'confidentialite', h2: 'Vos données restent chez vous', html: `
+      <p>Un formulaire contient souvent des informations sensibles : état civil, adresse, revenus, numéros. Avec cet outil, le document est traité <strong>dans votre navigateur</strong> et n'est jamais envoyé sur un serveur. Fermer la page efface tout : pensez donc à télécharger votre PDF avant de quitter.</p>` },
+  ],
+  faq: [
+    ['Puis-je remplir un formulaire sur mon téléphone ?', "Oui. Ouvrez l'outil dans le navigateur du téléphone, touchez la case à remplir et tapez. Zoomez sur la page pour être plus précis."],
+    ['Le texte que j\'ajoute peut-il être modifié ensuite ?', "Tant que vous n'avez pas téléchargé le PDF, vous pouvez déplacer, corriger ou supprimer chaque élément. Après le téléchargement, le texte est intégré au PDF."],
+    ['Une administration accepte-t-elle un formulaire rempli ainsi ?', "Cela dépend de l'organisme. Beaucoup acceptent un PDF rempli et signé ; d'autres imposent leur téléservice. Vérifiez la procédure indiquée sur leur site."],
+  ],
+  related: ['guide-signer-pdf-sans-imprimer.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-photos-justificatifs-pdf-dossier-location.html',
+  short: 'Regrouper ses justificatifs en un seul PDF (dossier de location)',
+  title: 'Transformer ses photos de justificatifs en un seul PDF (dossier de location)',
+  desc: "Regrouper pièce d'identité, bulletins de salaire et autres justificatifs photographiés en un seul PDF propre pour un dossier de location : étapes, ordre, précautions contre la fraude.",
+  h1: 'Regrouper ses justificatifs en un seul PDF pour un dossier de location',
+  lead: "Un propriétaire ou une agence demande « un dossier complet en un seul PDF » ? Voici comment transformer les photos de vos justificatifs en un document propre, lisible et sécurisé, sans application à installer.",
+  tool: ['jpg-en-pdf.html', 'Convertir mes photos en PDF'],
+  sections: [
+    { id: 'documents', h2: 'Quels documents prévoir ?', html: `
+      <p>Un dossier de location comporte en général : une pièce d'identité, un justificatif de domicile, des justificatifs de revenus (bulletins de salaire, avis d'imposition) et un justificatif de situation professionnelle. <strong>La loi encadre la liste des pièces qu'un bailleur peut demander</strong> : il ne peut pas exiger n'importe quel document. En cas de doute, consultez les informations officielles sur le site de l'administration ou de votre ADIL.</p>` },
+    { id: 'photos', h2: 'Bien photographier ses documents', html: `
+      <ul>
+        <li>Posez le document sur une <strong>surface plane et sombre</strong>, avec une bonne lumière naturelle, sans ombre ni reflet.</li>
+        <li>Cadrez <strong>toute la page</strong>, bien droite, sans doigts sur les bords.</li>
+        <li>Vérifiez que <strong>tout est lisible</strong> en zoomant sur la photo (chiffres, noms).</li>
+        <li>Mieux vaut une photo nette qu'un grand nombre de photos floues.</li>
+      </ul>` },
+    { id: 'etapes', h2: 'Créer le PDF en 4 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="jpg-en-pdf.html">JPG en PDF</a> et ajoutez toutes vos photos (JPG ou PNG). Vous pouvez y joindre des PDF déjà existants, comme un avis d'imposition téléchargé.</li>
+        <li><strong>Mettez-les dans l'ordre</strong> par glisser-déposer : identité, domicile, revenus, situation professionnelle.</li>
+        <li>Cliquez sur « Créer le PDF » : chaque photo devient une page A4.</li>
+        <li>Téléchargez et vérifiez que chaque page est lisible.</li>
+      </ol>` },
+    { id: 'securite', h2: 'Se protéger contre la fraude', html: `
+      <p>Les documents d'identité et de revenus peuvent être détournés. Quelques précautions utiles :</p>
+      <ul>
+        <li>Ajoutez une mention sur chaque pièce, par exemple <em>« Copie destinée uniquement à la location de [adresse] – [date] »</em>, avec l'outil <a href="modifier-pdf.html">Modifier un PDF</a> (outil Texte). Cela décourage la réutilisation.</li>
+        <li><strong>Masquez les informations inutiles</strong> (numéro de sécurité sociale sur un bulletin, par exemple) en posant un rectangle plein avec l'outil « Rectangle », mais n'oubliez pas que le texte d'origine reste présent dans le fichier d'origine : pour une confidentialité stricte, convertissez la page en image avec la compression forte de <a href="compresser-pdf.html">Compresser un PDF</a>.</li>
+        <li>N'envoyez le dossier qu'à des interlocuteurs identifiés, par un canal fiable.</li>
+        <li>Le service public <em>DossierFacile</em> propose aussi de constituer un dossier de location numérique sécurisé.</li>
+      </ul>` },
+    { id: 'poids', h2: 'Garder un fichier léger', html: `
+      <p>Les photos de smartphone sont lourdes : un dossier de 8 photos peut dépasser 20 Mo. Après création, utilisez <a href="compresser-pdf.html">Compresser un PDF</a> (qualité Haute ou Moyenne) pour descendre sous la limite d'e-mail, tout en vérifiant que les chiffres restent lisibles.</p>` },
+  ],
+  faq: [
+    ['Puis-je mélanger photos et PDF ?', "Oui. L'outil accepte à la fois des images (JPG, PNG) et des PDF, et les assemble dans l'ordre que vous choisissez."],
+    ['Les photos sont-elles envoyées quelque part ?', "Non. Tout est traité dans votre navigateur ; vos pièces d'identité et justificatifs ne quittent pas votre appareil."],
+    ['Combien de photos puis-je ajouter ?', "Il n'y a pas de limite imposée par le site, seulement la mémoire de votre appareil."],
+  ],
+  related: ['guide-signer-contrat-location-pdf.html', 'guide-reduire-taille-pdf-email.html', 'guide-fusionner-cv-lettre-motivation-pdf.html'],
+},
+{
+  file: 'guide-signer-pdf-sans-imprimer.html',
+  short: 'Signer un PDF sans l\'imprimer',
+  title: 'Comment signer un PDF sans l\'imprimer ni le scanner',
+  desc: "Signer un document PDF sans imprimante ni scanner : trois méthodes (dessin, texte, image), sur ordinateur et téléphone, et ce qu'il faut savoir sur la valeur de la signature.",
+  h1: "Signer un PDF sans l'imprimer ni le scanner",
+  lead: "Imprimer, signer à la main, scanner puis renvoyer : une perte de temps. On peut signer un PDF directement à l'écran en moins d'une minute, gratuitement. Voici comment faire et comment bien choisir sa méthode.",
+  tool: ['signer-pdf.html', 'Signer mon PDF'],
+  sections: [
+    { id: 'methodes', h2: 'Trois façons de créer sa signature', html: `
+      <ol>
+        <li><strong>La dessiner</strong> à la souris, au pavé tactile ou au doigt sur un téléphone. C'est la plus ressemblante à votre signature habituelle.</li>
+        <li><strong>La taper</strong> : vous écrivez votre nom et choisissez un style manuscrit. Pratique si vous signez au clavier.</li>
+        <li><strong>L'importer</strong> : signez une feuille blanche, prenez-la en photo et importez l'image. L'outil rend automatiquement le fond blanc transparent.</li>
+      </ol>` },
+    { id: 'etapes', h2: 'Signer en 4 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="signer-pdf.html">Signer un PDF</a> et choisissez votre document.</li>
+        <li>Créez votre signature (dessin, texte ou image) puis validez : elle apparaît tout de suite sur la page.</li>
+        <li><strong>Faites-la glisser</strong> à l'endroit voulu et ajustez la taille avec le point bleu. Ajoutez la date avec l'outil « Date ».</li>
+        <li>Téléchargez le PDF signé. L'original n'est pas modifié.</li>
+      </ol>
+      <p>Sur téléphone, c'est identique : voir notre page <a href="signer-pdf-telephone.html">Signer un PDF sur téléphone</a>.</p>` },
+    { id: 'valeur', h2: 'Quelle valeur a cette signature ?', html: `
+      <p>Une signature insérée sur un PDF est une <strong>signature électronique simple</strong>. Elle convient à la majorité des documents courants : devis, formulaires, lettres, accords entre particuliers, autorisations. Pour des actes importants ou lorsque la loi ou le destinataire l'exige, une signature « avancée » ou « qualifiée », via un prestataire de confiance qui vérifie l'identité des signataires, offre une preuve plus solide. Ce guide est informatif et ne remplace pas un conseil juridique.</p>` },
+    { id: 'securite', h2: 'Protéger sa signature', html: `
+      <ul>
+        <li><strong>Ne diffusez pas l'image de votre signature</strong> : une image de signature peut être réutilisée.</li>
+        <li>Ajoutez la <strong>date</strong> et le lieu près de la signature.</li>
+        <li>Dans cet outil, votre signature <strong>reste sur votre appareil</strong> et n'est jamais envoyée à un serveur.</li>
+        <li>Gardez une copie du PDF signé et l'e-mail d'envoi.</li>
+      </ul>` },
+    { id: 'pratique', h2: 'Cas pratiques', html: `
+      <ul>
+        <li><a href="guide-signer-contrat-location-pdf.html">Signer un contrat de location</a></li>
+        <li><a href="guide-remplir-formulaire-administratif-pdf.html">Remplir et signer un formulaire administratif</a></li>
+        <li>Plusieurs pages à parapher : collez la même signature (ou vos initiales) sur chaque page.</li>
+      </ul>` },
+  ],
+  faq: [
+    ['Puis-je signer un PDF gratuitement ?', "Oui, sans inscription ni limite de tâches : le site est gratuit."],
+    ["Puis-je modifier ma signature après l'avoir placée ?", "Tant que vous n'avez pas téléchargé le PDF, vous pouvez la déplacer, la redimensionner ou la supprimer."],
+    ['Est-ce que ça marche sur Mac, Windows, iPhone et Android ?', "Oui, dans n'importe quel navigateur récent (Chrome, Safari, Firefox, Edge)."],
+    ['Mon document est-il stocké ?', "Non. Il est traité dans votre navigateur et n'est jamais envoyé sur un serveur."],
+  ],
+  related: ['guide-signer-contrat-location-pdf.html', 'guide-remplir-formulaire-administratif-pdf.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-extraire-pages-pdf.html',
+  short: 'Extraire une ou plusieurs pages d\'un PDF',
+  title: 'Comment extraire une page d\'un PDF (ou plusieurs) gratuitement',
+  desc: "Extraire une page ou un groupe de pages d'un PDF, ou couper un long document en plusieurs fichiers : méthode simple, sans logiciel, en quelques clics.",
+  h1: 'Comment extraire une page d\'un PDF',
+  lead: "Un relevé de 40 pages dont vous n'avez besoin que d'une ? Un scan qui regroupe plusieurs documents ? Voici comment isoler les pages utiles en quelques secondes, sans installer de logiciel.",
+  tool: ['diviser-pdf.html', 'Extraire mes pages'],
+  sections: [
+    { id: 'etapes', h2: 'Extraire des pages en 3 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="diviser-pdf.html">Diviser un PDF</a> et choisissez votre fichier. Il reste sur votre appareil.</li>
+        <li>Choisissez « Extraire des pages » et saisissez les numéros : <code>3</code> pour une seule page, <code>2-5</code> pour une plage, <code>1, 4, 8-10</code> pour un mélange.</li>
+        <li>Cliquez sur « Diviser le PDF » : un nouveau PDF ne contenant que ces pages est téléchargé. L'original n'est pas modifié.</li>
+      </ol>` },
+    { id: 'plusieurs', h2: 'Couper un PDF en plusieurs fichiers', html: `
+      <p>Pour séparer un document en parties égales (par exemple un fichier par page, ou un fichier toutes les 2 pages), choisissez « Séparer en plusieurs fichiers » et indiquez le nombre de pages par fichier. Vous récupérez une archive ZIP contenant tous les fichiers, nommés dans l'ordre.</p>
+      <p>Si vos documents sont de longueurs différentes (un scan qui regroupe un contrat de 6 pages, une facture de 1 page…), extrayez plutôt chaque groupe avec sa plage de pages.</p>` },
+    { id: 'ordre', h2: 'Changer l\'ordre en extrayant', html: `
+      <p>Les pages sont reprises dans l'ordre que vous saisissez : <code>5, 1-3</code> crée un PDF qui commence par la page 5. Pour déplacer, pivoter ou supprimer visuellement des pages, utilisez plutôt <a href="organiser-pdf.html">Pivoter et réorganiser</a>.</p>` },
+    { id: 'conseils', h2: 'Bon à savoir', html: `
+      <ul>
+        <li>Le texte et les images des pages extraites restent identiques, sans perte de qualité.</li>
+        <li>Si un PDF est protégé par un mot de passe, il faut d'abord retirer la protection.</li>
+        <li>Pour envoyer le résultat par e-mail, pensez à <a href="guide-reduire-taille-pdf-email.html">réduire sa taille</a> si nécessaire.</li>
+      </ul>` },
+  ],
+  faq: [
+    ["Comment extraire une seule page d'un PDF ?", "Dans l'outil Diviser un PDF, saisissez le numéro de la page (par exemple 7) puis téléchargez le nouveau PDF."],
+    ["Le PDF d'origine est-il modifié ?", "Non. Vous obtenez un nouveau fichier ; votre document de départ reste intact."],
+    ["Y a-t-il une limite de pages ?", "Aucune limite fixée par le site : le traitement se fait sur votre appareil, la limite dépend donc surtout de sa mémoire."],
+  ],
+  related: ['guide-reduire-taille-pdf-email.html', 'guide-fusionner-cv-lettre-motivation-pdf.html'],
+},
+{
+  file: 'guide-convertir-pdf-en-jpg.html',
+  short: 'Convertir un PDF en image JPG ou PNG',
+  title: 'Comment convertir un PDF en JPG ou en PNG (gratuit, sans logiciel)',
+  desc: "Transformer les pages d'un PDF en images JPG ou PNG : quel format choisir, quelle qualité (dpi), comment télécharger toutes les pages d'un coup.",
+  h1: 'Comment convertir un PDF en JPG',
+  lead: "Une page de PDF à publier sur un site, à insérer dans une présentation ou à envoyer par messagerie ? Voici comment la transformer en image en quelques clics, directement dans votre navigateur.",
+  tool: ['pdf-en-jpg.html', 'Convertir mon PDF en images'],
+  sections: [
+    { id: 'etapes', h2: 'Convertir un PDF en images en 3 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="pdf-en-jpg.html">PDF en JPG</a> et choisissez votre PDF. Il reste sur votre appareil.</li>
+        <li>Choisissez le format (JPG ou PNG) et la qualité.</li>
+        <li>Cliquez sur « Convertir en images » : chaque page apparaît, à télécharger une par une ou toutes ensemble dans un ZIP.</li>
+      </ol>` },
+    { id: 'format', h2: 'JPG ou PNG : lequel choisir ?', html: `
+      <ul>
+        <li><strong>JPG</strong> : fichiers légers, idéal pour les photos, l'e-mail et les réseaux sociaux.</li>
+        <li><strong>PNG</strong> : sans perte, plus net pour le texte, les tableaux et les schémas, mais plus lourd.</li>
+      </ul>
+      <p>En cas de doute, prenez le JPG pour partager, et le PNG si vous devez zoomer ou réutiliser l'image dans un document.</p>` },
+    { id: 'qualite', h2: 'Quelle qualité (dpi) ?', html: `
+      <p>Le « dpi » indique la finesse de l'image. <strong>100 dpi</strong> donne un fichier léger pour un aperçu. <strong>150 dpi</strong> convient à l'écran et au partage. <strong>300 dpi</strong> est préférable pour imprimer ou lire de petits caractères, mais les images sont environ quatre fois plus lourdes.</p>` },
+    { id: 'conseils', h2: 'Et dans l\'autre sens ?', html: `
+      <p>Pour regrouper des images dans un PDF, utilisez <a href="jpg-en-pdf.html">JPG en PDF</a>. Le texte d'une page convertie en image n'est plus sélectionnable : gardez votre PDF d'origine.</p>` },
+  ],
+  faq: [
+    ["Comment convertir toutes les pages d'un PDF en JPG ?", "L'outil convertit chaque page : vous pouvez ensuite télécharger toutes les images d'un coup dans une archive ZIP."],
+    ["La qualité est-elle réduite ?", "En PNG, il n'y a aucune perte. En JPG, une légère compression est appliquée, à peine visible en 150 dpi."],
+    ["Mon PDF est-il envoyé sur un serveur ?", "Non, la conversion se fait dans votre navigateur."],
+  ],
+  related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-numeroter-pages-pdf.html',
+  short: 'Numéroter les pages d\'un PDF',
+  title: 'Comment numéroter les pages d\'un PDF (gratuit, en ligne)',
+  desc: "Ajouter des numéros de page à un PDF : position, format (1/10, Page 1 sur 10), page de garde non numérotée, numéro de départ. Sans logiciel.",
+  h1: 'Comment numéroter les pages d\'un PDF',
+  lead: "Mémoire, dossier de candidature, contrat, documents fusionnés : un PDF sans numéros est difficile à citer. Voici comment les ajouter rapidement, sans Word ni Acrobat.",
+  tool: ['numeroter-pages-pdf.html', 'Numéroter mon PDF'],
+  sections: [
+    { id: 'etapes', h2: 'Ajouter les numéros en 3 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="numeroter-pages-pdf.html">Numéroter les pages</a> et choisissez votre PDF.</li>
+        <li>Choisissez la position, le format et la taille. Un aperçu du format est donné dans la liste.</li>
+        <li>Cliquez sur « Numéroter le PDF » et téléchargez le résultat.</li>
+      </ol>` },
+    { id: 'garde', h2: 'Ne pas numéroter la page de garde', html: `
+      <p>Cochez « Ne pas numéroter la première page » : la page de garde reste vierge et la deuxième page porte le numéro de départ que vous avez choisi (1 par défaut). Vous pouvez aussi démarrer à un autre numéro, par exemple 5 si votre document est la suite d'un autre.</p>` },
+    { id: 'format', h2: 'Quel format choisir ?', html: `
+      <ul>
+        <li><strong>1</strong> : sobre, pour un document court.</li>
+        <li><strong>1 / 10</strong> : pratique pour vérifier que rien ne manque.</li>
+        <li><strong>Page 1 sur 10</strong> : classique pour les documents administratifs.</li>
+      </ul>
+      <p>En bas à droite ou au centre, le numéro gêne rarement la lecture. Pensez à <a href="fusionner-pdf.html">fusionner</a> vos fichiers avant de numéroter, pour obtenir une numérotation continue.</p>` },
+  ],
+  faq: [
+    ["Comment numéroter les pages d'un PDF sans Word ?", "Utilisez l'outil Numéroter les pages : il ajoute les numéros directement sur le PDF, sans passer par un traitement de texte."],
+    ["Peut-on numéroter un PDF fusionné ?", "Oui. Fusionnez d'abord vos fichiers, puis numérotez le PDF obtenu pour avoir une numérotation continue."],
+    ["Le numéro peut-il être retiré ?", "Il est incrusté dans la page. Gardez donc votre fichier d'origine."],
+  ],
+  related: ['guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-extraire-pages-pdf.html'],
+},
+{
+  file: 'guide-filigrane-pdf-pieces-identite.html',
+  short: 'Ajouter un filigrane sur un PDF ou une pièce d\'identité',
+  title: 'Comment ajouter un filigrane sur un PDF (et protéger une pièce d\'identité)',
+  desc: "Ajouter un filigrane CONFIDENTIEL, COPIE ou personnalisé sur un PDF : couleur, opacité, diagonale. Conseils pour protéger une copie de pièce d'identité.",
+  h1: 'Comment ajouter un filigrane sur un PDF',
+  lead: "Un filigrane indique le statut d'un document (brouillon, confidentiel) ou limite sa réutilisation. Voici comment l'ajouter à toutes les pages, et comment protéger une copie de pièce d'identité.",
+  tool: ['filigrane-pdf.html', 'Ajouter un filigrane'],
+  sections: [
+    { id: 'etapes', h2: 'Ajouter un filigrane en 3 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="filigrane-pdf.html">Filigrane PDF</a> et choisissez votre document.</li>
+        <li>Saisissez le texte, puis réglez la couleur, l'opacité et l'orientation (en diagonale ou horizontale).</li>
+        <li>Cliquez sur « Ajouter le filigrane » et téléchargez le fichier.</li>
+      </ol>` },
+    { id: 'identite', h2: 'Protéger une copie de pièce d\'identité', html: `
+      <p>Quand vous envoyez une copie de carte d'identité (location, banque, inscription), évitez qu'elle soit réutilisée : écrivez en filigrane l'objet, le destinataire et la date, par exemple « Copie réservée à l'agence Dupont – dossier de location – 5/12/2026 ». Choisissez une opacité assez forte pour que le texte soit visible, mais sans masquer les informations utiles.</p>
+      <p>Si votre pièce est une photo, <a href="jpg-en-pdf.html">convertissez-la d'abord en PDF</a>, puis ajoutez le filigrane. Vous pouvez aussi regrouper vos justificatifs dans <a href="guide-photos-justificatifs-pdf-dossier-location.html">un seul fichier</a>.</p>` },
+    { id: 'limites', h2: 'Ce qu\'un filigrane ne fait pas', html: `
+      <p>C'est un moyen de dissuasion, pas une protection absolue : il n'empêche ni la copie ni la lecture du document. Pour un document très sensible, limitez simplement ce que vous envoyez.</p>` },
+  ],
+  faq: [
+    ["Comment mettre CONFIDENTIEL sur un PDF ?", "Dans l'outil Filigrane PDF, saisissez CONFIDENTIEL, choisissez la couleur et l'opacité, puis téléchargez le nouveau PDF."],
+    ["Le filigrane apparaît-il sur toutes les pages ?", "Oui, il est appliqué à chaque page du document."],
+    ["Peut-on enlever le filigrane après coup ?", "Non, pas simplement : il est incrusté dans la page. Conservez votre original."],
+  ],
+  related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-signer-pdf-sans-imprimer.html'],
+}
+];
