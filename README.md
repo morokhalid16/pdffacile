@@ -30,3 +30,13 @@ Les emplacements sont les `<aside class="ad-slot">` (jamais dans la zone de trav
 
 ## Générateur
 Les pages HTML sont générées : ne les éditez pas à la main. Pour ajouter un guide : ajouter une entrée dans `generator/guides-data.mjs`, puis `node generator/gen.mjs` à la racine du dépôt.
+
+## Adresses et SEO
+
+- Cloudflare sert les pages **sans `.html`** (`/fusionner-pdf`) et redirige `x.html` vers `x`. Le générateur réécrit donc
+  automatiquement les liens internes, `canonical`, `og:url`, le sitemap et les données structurées vers l'adresse sans `.html`.
+  Dans `guides-data.mjs`, continuez d'écrire les liens avec `.html` (ex. `signer-pdf.html`) : c'est normal.
+  Pour vérifier un lien interne `x` dans les pages générées, le fichier correspondant est `x.html`.
+- `generator/guide-dates.json` garde la date de publication de chaque guide (ajoutée automatiquement, à committer).
+  Pour signaler une vraie révision d'un guide, ajoutez `updated: 'AAAA-MM-JJ'` à son entrée.
+- `404.html` (non indexée) et `_headers` (cache navigateur) sont générés aussi.
