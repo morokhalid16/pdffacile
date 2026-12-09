@@ -262,3 +262,16 @@ h1,h2,h3{font-weight:800}
 .t-num{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
 .t-wm{background:linear-gradient(135deg,#f472b6,#be185d)}
 #workspace select,#workspace input[type=text],#workspace input[type=number]{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+/* Guides (blog) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 4px}
+.chips a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3a3760;text-decoration:none;font-weight:600;font-size:.92rem}
+.chips a span{color:#8a87a8;font-weight:500;margin-left:2px}
+.chips a:hover,.chips a[aria-current="true"]{background:#eeecff;border-color:#d9d5ff;color:var(--brand)}
+.post{display:flex;flex-direction:column;gap:6px}
+.post[hidden]{display:none}
+.post-cat{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--brand)}
+.post-cat em{font-style:normal;text-transform:none;letter-spacing:0;background:#fff3c4;color:#7a5a00;border-radius:999px;padding:2px 8px;margin-left:6px}
+.post h2{margin:0}
+.post .post-meta{margin-top:auto;padding-top:6px;color:var(--muted);font-size:.86rem}
+.article .meta a{color:inherit;font-weight:600}
+@media(max-width:640px){.nav a{padding:7px 10px;font-size:.9rem}}

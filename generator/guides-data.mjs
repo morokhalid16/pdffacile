@@ -1,7 +1,8 @@
-// Contenu des guides (français). Chaque guide : { file, title, desc, h1, lead, tool: [href, label], sections: [{id,h2,html}], faq: [[q,a]], related: [files] }
+// Contenu des guides (français). cat : 'demarches' | 'signature' | 'pages' | 'convertir' (voir CATS dans gen.mjs). Chaque guide : { file, cat, title, desc, h1, lead, tool: [href, label], sections: [{id,h2,html}], faq: [[q,a]], related: [files] }
 export const GUIDES = [
 {
   file: 'guide-signer-contrat-location-pdf.html',
+  cat: 'signature',
   short: 'Signer un contrat de location en PDF',
   title: 'Comment signer un contrat de location en PDF (gratuit, sans imprimer)',
   desc: "Signer un bail ou un contrat de location en PDF depuis votre ordinateur ou téléphone : étapes, validité de la signature électronique, parapher les pages et faire signer l'autre partie.",
@@ -52,6 +53,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-fusionner-cv-lettre-motivation-pdf.html',
+  cat: 'demarches',
   short: 'Fusionner CV et lettre de motivation en un seul PDF',
   title: 'Comment fusionner son CV et sa lettre de motivation en un seul PDF',
   desc: "Regrouper un CV et une lettre de motivation (et vos diplômes) dans un seul fichier PDF : étapes, ordre conseillé, nom du fichier, poids idéal et erreurs à éviter.",
@@ -99,6 +101,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-reduire-taille-pdf-email.html',
+  cat: 'convertir',
   short: 'Réduire la taille d\'un PDF pour l\'envoyer par e-mail',
   title: "Comment réduire la taille d'un PDF pour l'envoyer par e-mail",
   desc: "Votre PDF est trop lourd pour un e-mail ? Méthodes pour le compresser sans le rendre illisible : compression légère ou forte, scan, photos, et alternatives (lien de partage).",
@@ -145,6 +148,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-remplir-formulaire-administratif-pdf.html',
+  cat: 'demarches',
   short: 'Remplir un formulaire administratif (CERFA) en PDF',
   title: 'Comment remplir un formulaire administratif (CERFA) en PDF',
   desc: "Remplir un formulaire PDF administratif sans l'imprimer : cases à compléter, texte, cases à cocher, date et signature. Conseils pour éviter les erreurs de dépôt.",
@@ -187,6 +191,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-photos-justificatifs-pdf-dossier-location.html',
+  cat: 'demarches',
   short: 'Regrouper ses justificatifs en un seul PDF (dossier de location)',
   title: 'Transformer ses photos de justificatifs en un seul PDF (dossier de location)',
   desc: "Regrouper pièce d'identité, bulletins de salaire et autres justificatifs photographiés en un seul PDF propre pour un dossier de location : étapes, ordre, précautions contre la fraude.",
@@ -230,6 +235,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-signer-pdf-sans-imprimer.html',
+  cat: 'signature',
   short: 'Signer un PDF sans l\'imprimer',
   title: 'Comment signer un PDF sans l\'imprimer ni le scanner',
   desc: "Signer un document PDF sans imprimante ni scanner : trois méthodes (dessin, texte, image), sur ordinateur et téléphone, et ce qu'il faut savoir sur la valeur de la signature.",
@@ -278,6 +284,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-extraire-pages-pdf.html',
+  cat: 'pages',
   short: 'Extraire une ou plusieurs pages d\'un PDF',
   title: 'Comment extraire une page d\'un PDF (ou plusieurs) gratuitement',
   desc: "Extraire une page ou un groupe de pages d'un PDF, ou couper un long document en plusieurs fichiers : méthode simple, sans logiciel, en quelques clics.",
@@ -312,6 +319,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-convertir-pdf-en-jpg.html',
+  cat: 'convertir',
   short: 'Convertir un PDF en image JPG ou PNG',
   title: 'Comment convertir un PDF en JPG ou en PNG (gratuit, sans logiciel)',
   desc: "Transformer les pages d'un PDF en images JPG ou PNG : quel format choisir, quelle qualité (dpi), comment télécharger toutes les pages d'un coup.",
@@ -345,6 +353,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-numeroter-pages-pdf.html',
+  cat: 'pages',
   short: 'Numéroter les pages d\'un PDF',
   title: 'Comment numéroter les pages d\'un PDF (gratuit, en ligne)',
   desc: "Ajouter des numéros de page à un PDF : position, format (1/10, Page 1 sur 10), page de garde non numérotée, numéro de départ. Sans logiciel.",
@@ -377,6 +386,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-filigrane-pdf-pieces-identite.html',
+  cat: 'demarches',
   short: 'Ajouter un filigrane sur un PDF ou une pièce d\'identité',
   title: 'Comment ajouter un filigrane sur un PDF (et protéger une pièce d\'identité)',
   desc: "Ajouter un filigrane CONFIDENTIEL, COPIE ou personnalisé sur un PDF : couleur, opacité, diagonale. Conseils pour protéger une copie de pièce d'identité.",
@@ -405,6 +415,7 @@ export const GUIDES = [
 },
 {
   file: 'guide-supprimer-page-pdf.html',
+  cat: 'pages',
   short: 'Supprimer une page d\'un PDF',
   title: 'Comment supprimer une page d\'un PDF (gratuit, sans logiciel)',
   desc: "Supprimer une ou plusieurs pages d'un PDF en ligne : page blanche, annexe ou information à ne pas partager. Étapes, vérifications avant envoi et astuces.",

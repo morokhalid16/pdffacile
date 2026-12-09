@@ -35,6 +35,7 @@ const nav = (cur) => `<header class="site-header"><div class="wrap">
     <a href="modifier-pdf.html"${cur === 'edit' ? ' aria-current="page"' : ''}>Modifier</a>
     <a href="signer-pdf.html"${cur === 'sign' ? ' aria-current="page"' : ''}>Signer</a>
     <a href="fusionner-pdf.html"${cur === 'merge' ? ' aria-current="page"' : ''}>Fusionner</a>
+    <a href="guides.html"${cur === 'guides' ? ' aria-current="page"' : ''}>Guides</a>
   </nav></div></header>`;
 
 const footer = `<footer class="site-footer"><div class="wrap">
@@ -78,7 +79,7 @@ const page = ({ file, title, desc, cur, body, mode, script, ld }) => {
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${NAME}"><meta property="og:url" content="${SITE}/${file === 'index.html' ? '' : file}"><meta property="og:image" content="${SITE}/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 ${jsonLd(file, title, desc, ld)}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967798764079911" crossorigin="anonymous"></script>
 </head>
@@ -113,6 +114,20 @@ const related = (self) => toolGuides(self) + `<section class="content"><h2>Nos a
 const faq = (items) => `<section class="content"><h2>Questions fréquentes</h2>${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const privacyFaq = ['Mes fichiers sont-ils envoyés sur un serveur ?', "Non. Le traitement se fait entièrement dans votre navigateur. Votre document ne quitte jamais votre ordinateur ou votre téléphone : il n'est ni envoyé, ni stocké, ni consulté par nous."];
+
+// Date de publication de chaque guide, conservée dans guide-dates.json (un nouveau guide reçoit la date du jour)
+const TODAY = new Date().toISOString().slice(0, 10);
+const DATES_FILE = OUT + 'generator/guide-dates.json';
+const DATES = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};
+for (const g of GUIDES) if (!DATES[g.file]) DATES[g.file] = TODAY;
+writeFileSync(DATES_FILE, JSON.stringify(DATES, null, 1) + '\n');
+const pub = (g) => DATES[g.file];
+// Catégories des guides (g.cat ; à défaut, déduite de l'outil lié)
+const CATS = { demarches: 'Démarches et dossiers', signature: 'Signature', pages: 'Pages et mise en forme', convertir: 'Compresser et convertir' };
+const TOOL_CAT = { 'signer-pdf.html': 'signature', 'signer-pdf-telephone.html': 'signature', 'remplir-formulaire-pdf.html': 'demarches', 'compresser-pdf.html': 'convertir', 'pdf-en-jpg.html': 'convertir', 'jpg-en-pdf.html': 'convertir' };
+const catOf = (g) => (CATS[g.cat] ? g.cat : TOOL_CAT[g.tool[0]] || 'pages');
+const fmtDate = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const BY_DATE = GUIDES.map((g, i) => [g, i]).sort((a, b) => (pub(b[0]) > pub(a[0]) ? 1 : pub(b[0]) < pub(a[0]) ? -1 : b[1] - a[1])).map((x) => x[0]);
 
 // ---------------- Accueil ----------------
 page({
@@ -152,7 +167,7 @@ page({
   </section>
   <section class="content">
     <h2>Guides pratiques</h2>
-    <div class="related">${GUIDES.slice(0, 4).map((g) => `<a href="${g.file}"><b>${g.short}</b><span>Lire le guide</span></a>`).join('')}</div>
+    <div class="related">${BY_DATE.slice(0, 4).map((g) => `<a href="${g.file}"><b>${g.short}</b><span>Lire le guide</span></a>`).join('')}</div>
     <p style="margin-bottom:0"><a href="guides.html">Voir tous les guides ${svg('arrow','ico-svg')}</a></p>
   </section>
 </main>`,
@@ -727,13 +742,6 @@ page({
 });
 
 // ---------------- Guides ----------------
-// Date de publication de chaque guide, conservée dans guide-dates.json (un nouveau guide reçoit la date du jour)
-const TODAY = new Date().toISOString().slice(0, 10);
-const DATES_FILE = OUT + 'generator/guide-dates.json';
-const DATES = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};
-for (const g of GUIDES) if (!DATES[g.file]) DATES[g.file] = TODAY;
-writeFileSync(DATES_FILE, JSON.stringify(DATES, null, 1) + '\n');
-const pub = (g) => DATES[g.file];
 const mod = (g) => (g.updated && g.updated > pub(g) ? g.updated : pub(g));   // g.updated : 'AAAA-MM-JJ' si le guide est réellement révisé
 const readMin = (g) => Math.max(2, Math.round((g.sections.map((x) => x.html).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length + g.lead.split(/\s+/).length) / 200));
 for (const g of GUIDES) {
@@ -744,7 +752,7 @@ for (const g of GUIDES) {
     crumbLd([['Accueil', SITE + '/'], ['Guides', SITE + '/guides.html'], [g.short, `${SITE}/${g.file}`]]),
   ];
   page({
-    file: g.file, cur: '',
+    file: g.file, cur: 'guides',
     title: `${g.title} – ${NAME}`,
     desc: g.desc,
     ld,
@@ -752,7 +760,7 @@ for (const g of GUIDES) {
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <a href="guides.html">Guides</a> › <span>${g.short}</span></nav>
   <article class="article">
     <h1>${g.h1}</h1>
-    <p class="meta">Guide pratique · ${readMin(g)} min de lecture · Mis à jour le ${new Date(mod(g)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <p class="meta"><a href="guides.html#${catOf(g)}">${CATS[catOf(g)]}</a> · ${readMin(g)} min de lecture · Mis à jour le ${fmtDate(mod(g))}</p>
     <p class="lead">${g.lead}</p>
     <div class="cta-box"><div><b>Prêt à le faire ?</b><span>Gratuit, sans inscription. Vos fichiers restent sur votre appareil.</span></div><a class="btn" href="${g.tool[0]}">${g.tool[1]}</a></div>
     <nav class="toc" aria-label="Sommaire"><b>Sommaire</b><ol>${g.sections.map((s) => `<li><a href="#${s.id}">${s.h2}</a></li>`).join('')}<li><a href="#faq">Questions fréquentes</a></li></ol></nav>
@@ -768,14 +776,27 @@ for (const g of GUIDES) {
   });
 }
 page({
-  file: 'guides.html', cur: '',
-  title: `Guides pratiques PDF : signer, fusionner, compresser – ${NAME}`,
-  desc: "Guides pratiques en français : signer un contrat de location en PDF, fusionner son CV et sa lettre, réduire la taille d'un PDF, remplir un formulaire administratif et plus encore.",
+  file: 'guides.html', cur: 'guides',
+  title: `Guides PDF et démarches : signer, fusionner, compresser – ${NAME}`,
+  desc: "Guides pratiques en français, du plus récent au plus ancien : démarches et dossiers, signature, mise en forme des pages, compression et conversion de PDF.",
+  ld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guides pratiques', url: SITE + '/guides.html', inLanguage: 'fr', hasPart: BY_DATE.map((g) => ({ '@type': 'Article', headline: g.h1, url: `${SITE}/${g.file}`, datePublished: pub(g) })) },
   body: `<main class="wrap">
-  <section class="hero"><h1>Guides pratiques</h1><p>Des réponses claires pour vos PDF au quotidien.</p></section>
-  <div class="grid">${GUIDES.map((g) => `<a class="card tool-card" href="${g.file}"><h2>${g.short}</h2><p>${g.desc}</p><span class="go">Lire le guide ${svg('arrow', 'ico-svg')}</span></a>`).join('')}</div>
+  <section class="hero"><h1>Guides pratiques</h1><p>Des réponses claires pour vos PDF et vos démarches du quotidien. Un nouveau guide régulièrement.</p></section>
+  <nav class="chips" aria-label="Catégories">
+    <a href="#tous" data-cat="" aria-current="true">Tous <span>${GUIDES.length}</span></a>
+    ${Object.entries(CATS).filter(([k]) => GUIDES.some((g) => catOf(g) === k)).map(([k, label]) => `<a href="#${k}" data-cat="${k}">${label} <span>${GUIDES.filter((g) => catOf(g) === k).length}</span></a>`).join('\n    ')}
+  </nav>
+  <div class="grid blog-list">${BY_DATE.map((g, i) => `<a class="card tool-card post" href="${g.file}" data-cat="${catOf(g)}">
+    <span class="post-cat">${CATS[catOf(g)]}${(Date.parse(TODAY) - Date.parse(pub(g))) / 864e5 <= 7 && i < 3 ? ' <em>Nouveau</em>' : ''}</span>
+    <h2>${g.short}</h2><p>${g.desc}</p>
+    <span class="post-meta">${fmtDate(pub(g))} · ${readMin(g)} min de lecture</span></a>`).join('')}</div>
   ${ad('guides-1')}
 </main>`,
+  script: `<script>(function(){var chips=document.querySelectorAll('.chips a'),posts=document.querySelectorAll('.post');
+function show(c){chips.forEach(function(a){a.setAttribute('aria-current',a.dataset.cat===c?'true':'false')});posts.forEach(function(p){p.hidden=!!c&&p.dataset.cat!==c})}
+function fromHash(){var h=location.hash.slice(1);show(h==='tous'?'':(document.querySelector('.chips a[data-cat="'+h+'"]')?h:''))}
+chips.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'','#'+(a.dataset.cat||'tous'));show(a.dataset.cat)})});
+window.addEventListener('hashchange',fromHash);fromHash();})();</script>`,
 });
 
 // ---------------- Pages légales ----------------
