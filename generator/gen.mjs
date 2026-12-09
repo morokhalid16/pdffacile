@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { GUIDES } from './guides-data.mjs';
 const OUT = new URL('../', import.meta.url).pathname;
 const SITE = 'https://pdfgratuit.com';
@@ -44,6 +44,18 @@ const footer = `<footer class="site-footer"><div class="wrap">
 </div></footer>
 <script>document.getElementById('manage-cookies').addEventListener('click',function(e){e.preventDefault();window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push({CONSENT_DATA_READY:function(){googlefc.showRevocationMessage();}});});</script>`;
 
+// Données structurées : celles de la page + application web et fil d'Ariane pour les outils
+const crumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
+function jsonLd(file, title, desc, ld) {
+  const list = [].concat(ld || []);
+  const tool = RELATED.find((r) => r[0] === file);
+  if (tool) {
+    list.push({ '@context': 'https://schema.org', '@type': 'WebApplication', name: tool[1], url: `${SITE}/${file}`, description: desc, inLanguage: 'fr', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Tous (navigateur web)', browserRequirements: 'Nécessite JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' } });
+    list.push(crumbLd([['Accueil', SITE + '/'], [tool[1], `${SITE}/${file}`]]));
+  }
+  return list.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
+}
+
 const AD_CLIENT = 'ca-pub-6967798764079911';
 const AD_SLOT = '3001119035';   // bloc « pdfgratuit-principal »
 const ad = (id) => `<aside class="ad-slot" data-slot="${id}" aria-label="Publicité"><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
@@ -55,13 +67,13 @@ const page = ({ file, title, desc, cur, body, mode, script, ld }) => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
-<meta name="description" content="${desc}">
+<meta name="description" content="${desc}">${file === '404.html' ? '\n<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${SITE}/${file === 'index.html' ? '' : file}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="${NAME}"><meta property="og:url" content="${SITE}/${file === 'index.html' ? '' : file}"><meta property="og:image" content="${SITE}/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${SITE}/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=12">
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
+${jsonLd(file, title, desc, ld)}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6967798764079911" crossorigin="anonymous"></script>
 </head>
 <body${mode ? ` data-mode="${mode}"` : ''}>
@@ -138,7 +150,10 @@ page({
     <p style="margin-bottom:0"><a href="guides.html">Voir tous les guides ${svg('arrow','ico-svg')}</a></p>
   </section>
 </main>`,
-  ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: SITE + '/', inLanguage: 'fr' },
+  ld: [
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, url: SITE + '/', inLanguage: 'fr' },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: NAME, url: SITE + '/', logo: SITE + '/img/logo-512.png' },
+  ],
 });
 
 // ---------------- Fusionner ----------------
@@ -706,13 +721,21 @@ page({
 });
 
 // ---------------- Guides ----------------
-const TODAY = '2026-12-05';
+// Date de publication de chaque guide, conservée dans guide-dates.json (un nouveau guide reçoit la date du jour)
+const TODAY = new Date().toISOString().slice(0, 10);
+const DATES_FILE = OUT + 'generator/guide-dates.json';
+const DATES = existsSync(DATES_FILE) ? JSON.parse(readFileSync(DATES_FILE, 'utf8')) : {};
+for (const g of GUIDES) if (!DATES[g.file]) DATES[g.file] = TODAY;
+writeFileSync(DATES_FILE, JSON.stringify(DATES, null, 1) + '\n');
+const pub = (g) => DATES[g.file];
+const mod = (g) => (g.updated && g.updated > pub(g) ? g.updated : pub(g));   // g.updated : 'AAAA-MM-JJ' si le guide est réellement révisé
 const readMin = (g) => Math.max(2, Math.round((g.sections.map((x) => x.html).join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).length + g.lead.split(/\s+/).length) / 200));
 for (const g of GUIDES) {
   const rel = g.related.map((f) => GUIDES.find((x) => x.file === f)).filter(Boolean);
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'fr', datePublished: TODAY, dateModified: TODAY, author: { '@type': 'Organization', name: NAME }, publisher: { '@type': 'Organization', name: NAME, logo: { '@type': 'ImageObject', url: SITE + '/img/logo-512.png' } }, mainEntityOfPage: SITE + '/' + g.file },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'fr', datePublished: pub(g), dateModified: mod(g), author: { '@type': 'Organization', name: NAME }, publisher: { '@type': 'Organization', name: NAME, logo: { '@type': 'ImageObject', url: SITE + '/img/logo-512.png' } }, mainEntityOfPage: SITE + '/' + g.file },
     faqLd(g.faq),
+    crumbLd([['Accueil', SITE + '/'], ['Guides', SITE + '/guides.html'], [g.short, `${SITE}/${g.file}`]]),
   ];
   page({
     file: g.file, cur: '',
@@ -723,7 +746,7 @@ for (const g of GUIDES) {
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <a href="guides.html">Guides</a> › <span>${g.short}</span></nav>
   <article class="article">
     <h1>${g.h1}</h1>
-    <p class="meta">Guide pratique · ${readMin(g)} min de lecture · Mis à jour le ${new Date(TODAY).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+    <p class="meta">Guide pratique · ${readMin(g)} min de lecture · Mis à jour le ${new Date(mod(g)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
     <p class="lead">${g.lead}</p>
     <div class="cta-box"><div><b>Prêt à le faire ?</b><span>Gratuit, sans inscription. Vos fichiers restent sur votre appareil.</span></div><a class="btn" href="${g.tool[0]}">${g.tool[1]}</a></div>
     <nav class="toc" aria-label="Sommaire"><b>Sommaire</b><ol>${g.sections.map((s) => `<li><a href="#${s.id}">${s.h2}</a></li>`).join('')}<li><a href="#faq">Questions fréquentes</a></li></ol></nav>
@@ -801,9 +824,26 @@ page({
 </section></main>`,
 });
 
+// ---------------- Page 404 ----------------
+page({
+  file: '404.html', cur: '',
+  title: `Page introuvable – ${NAME}`,
+  desc: "Cette page n'existe pas ou a été déplacée. Retrouvez tous nos outils PDF gratuits.",
+  body: `<main class="wrap"><section class="content legal">
+  <h1>Page introuvable</h1>
+  <p>Cette page n'existe pas ou a été déplacée. Voici nos outils PDF gratuits :</p>
+  <div class="related">${RELATED.map(([h, t, d]) => `<a href="${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>
+  <p><a href="index.html">Retour à l'accueil</a> · <a href="guides.html">Guides pratiques</a></p>
+</section></main>`,
+});
+
 // ---------------- SEO ----------------
 const urls = ['', 'modifier-pdf.html', 'signer-pdf.html', 'fusionner-pdf.html', 'organiser-pdf.html', 'compresser-pdf.html', 'diviser-pdf.html', 'pdf-en-jpg.html', 'numeroter-pages-pdf.html', 'filigrane-pdf.html', 'jpg-en-pdf.html', 'supprimer-page-pdf.html', 'remplir-formulaire-pdf.html', 'signer-pdf-telephone.html', 'guides.html', ...GUIDES.map((g) => g.file), 'contact.html', 'confidentialite.html', 'mentions-legales.html'];
-writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+const lastmod = (u) => { const g = GUIDES.find((x) => x.file === u); if (g) return mod(g); if (u === 'guides.html' || u === '') return GUIDES.map(mod).sort().at(-1); return ''; };
+writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc>${lastmod(u) ? `<lastmod>${lastmod(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+
+// Cache navigateur : polices et images versionnées à long terme, CSS/JS (paramètre ?v=) une journée
+writeFileSync(OUT + '_headers', `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/vendor/*\n  Cache-Control: public, max-age=2592000\n/css/*\n  Cache-Control: public, max-age=86400\n/js/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=86400\n`);
 writeFileSync(OUT + 'ads.txt', 'google.com, pub-6967798764079911, DIRECT, f08c47fec0942fa0\n');
 writeFileSync(OUT + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('ok');
