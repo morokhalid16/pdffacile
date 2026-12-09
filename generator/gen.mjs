@@ -89,7 +89,8 @@ const RELATED = [
   ['remplir-formulaire-pdf.html', 'Remplir un formulaire', 'Compléter et signer un document'],
   ['signer-pdf-telephone.html', 'Signer sur téléphone', 'iPhone et Android, sans application'],
 ];
-const related = (self) => `<section class="content"><h2>Nos autres outils PDF</h2><div class="related">${RELATED.filter((r) => r[0] !== self).map(([h, t, d]) => `<a href="${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
+const toolGuides = (self) => { const gs = GUIDES.filter((g) => g.tool[0] === self || (g.also || []).includes(self)); return gs.length ? `<section class="content"><h2>Guides pratiques</h2><div class="related">${gs.map((g) => `<a href="${g.file}"><b>${g.short}</b><span>Lire le guide</span></a>`).join('')}</div></section>` : ''; };
+const related = (self) => toolGuides(self) + `<section class="content"><h2>Nos autres outils PDF</h2><div class="related">${RELATED.filter((r) => r[0] !== self).map(([h, t, d]) => `<a href="${h}"><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
 const faq = (items) => `<section class="content"><h2>Questions fréquentes</h2>${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 const faqLd = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const privacyFaq = ['Mes fichiers sont-ils envoyés sur un serveur ?', "Non. Le traitement se fait entièrement dans votre navigateur. Votre document ne quitte jamais votre ordinateur ou votre téléphone : il n'est ni envoyé, ni stocké, ni consulté par nous."];
@@ -754,7 +755,7 @@ page({
   desc: `Comment ${NAME} protège vos données : traitement local des fichiers, publicité et cookies.`,
   body: `<main class="wrap"><section class="content legal">
   <h1>Politique de confidentialité</h1>
-  <p><em>Dernière mise à jour : ${new Date().toLocaleDateString('fr-FR')}</em></p>
+  <p><em>Dernière mise à jour : 05/12/2026</em></p>
   <h2>1. Vos fichiers ne quittent pas votre appareil</h2>
   <p>La fusion, la signature et la modification des PDF sont réalisées <strong>directement dans votre navigateur</strong>. Vos documents, images et signatures ne sont ni envoyés, ni stockés, ni consultés par ${NAME}. Fermer la page efface tout.</p>
   <h2>2. Données collectées</h2>

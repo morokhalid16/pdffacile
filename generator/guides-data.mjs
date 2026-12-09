@@ -58,6 +58,7 @@ export const GUIDES = [
   h1: 'Fusionner son CV et sa lettre de motivation en un seul PDF',
   lead: "Beaucoup de sites d'emploi et de formulaires de candidature n'acceptent qu'un seul fichier. Voici comment réunir votre CV, votre lettre de motivation et, si besoin, vos diplômes dans un PDF propre, léger et facile à lire par les recruteurs.",
   tool: ['fusionner-pdf.html', 'Fusionner mes documents'],
+  also: ['organiser-pdf.html'],
   sections: [
     { id: 'pourquoi', h2: 'Pourquoi un seul fichier ?', html: `
       <ul>
@@ -235,6 +236,7 @@ export const GUIDES = [
   h1: "Signer un PDF sans l'imprimer ni le scanner",
   lead: "Imprimer, signer à la main, scanner puis renvoyer : une perte de temps. On peut signer un PDF directement à l'écran en moins d'une minute, gratuitement. Voici comment faire et comment bien choisir sa méthode.",
   tool: ['signer-pdf.html', 'Signer mon PDF'],
+  also: ['signer-pdf-telephone.html'],
   sections: [
     { id: 'methodes', h2: 'Trois façons de créer sa signature', html: `
       <ol>
@@ -400,5 +402,55 @@ export const GUIDES = [
     ["Peut-on enlever le filigrane après coup ?", "Non, pas simplement : il est incrusté dans la page. Conservez votre original."],
   ],
   related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-signer-pdf-sans-imprimer.html'],
+},
+{
+  file: 'guide-supprimer-page-pdf.html',
+  short: 'Supprimer une page d\'un PDF',
+  title: 'Comment supprimer une page d\'un PDF (gratuit, sans logiciel)',
+  desc: "Supprimer une ou plusieurs pages d'un PDF en ligne : page blanche, annexe ou information à ne pas partager. Étapes, vérifications avant envoi et astuces.",
+  h1: 'Comment supprimer une page d\'un PDF',
+  lead: "Une page blanche en fin de scan, une annexe inutile, un relevé qui contient plus d'informations que nécessaire : retirer une page d'un PDF prend moins d'une minute, directement dans votre navigateur, sans installer de logiciel ni créer de compte.",
+  tool: ['supprimer-page-pdf.html', 'Supprimer une page maintenant'],
+  also: ['organiser-pdf.html'],
+  sections: [
+    { id: 'etapes', h2: 'Supprimer une page en 4 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="supprimer-page-pdf.html">Supprimer une page d'un PDF</a> et choisissez votre fichier. Il reste sur votre appareil : rien n'est envoyé sur un serveur.</li>
+        <li>Repérez la page à retirer dans les miniatures. Sur ordinateur, passez la souris dessus ; sur téléphone, touchez-la.</li>
+        <li>Cliquez sur « Supprimer cette page ». Elle est grisée. Vous pouvez recommencer pour d'autres pages, ou la restaurer d'un clic si vous vous êtes trompé.</li>
+        <li>Cliquez sur « Télécharger le PDF ». Les pages grisées n'apparaissent plus dans le nouveau fichier.</li>
+      </ol>
+      <p>Votre fichier d'origine n'est pas modifié : le résultat est téléchargé comme un nouveau document. Il faut simplement conserver au moins une page.</p>` },
+    { id: 'cas', h2: 'Les cas où cela sert vraiment', html: `
+      <ul>
+        <li><strong>La page blanche d'un scan</strong> : beaucoup de scanners ajoutent une page vide quand on numérise en recto-verso.</li>
+        <li><strong>La page de garde ou la page de publicité</strong> d'un document que vous voulez transmettre sans elle.</li>
+        <li><strong>Une page contenant des informations inutiles</strong> au destinataire : par exemple le relevé d'un mois en trop dans un lot de justificatifs, ou l'annexe qui ne concerne pas le dossier.</li>
+        <li><strong>Un doublon</strong> glissé par erreur lors d'une <a href="fusionner-pdf.html">fusion de plusieurs fichiers</a>.</li>
+      </ul>` },
+    { id: 'verifier', h2: 'Vérifier avant d\'envoyer', html: `
+      <p>Une fois le fichier téléchargé, ouvrez-le et faites défiler toutes les pages. Contrôlez trois choses :</p>
+      <ul>
+        <li>Le nombre de pages correspond à ce que vous attendiez.</li>
+        <li>Les renvois du type « voir page 7 » ou le sommaire ne sont pas décalés. Supprimer une page ne met pas à jour un sommaire écrit à la main.</li>
+        <li>Si le document était numéroté, la numérotation a un trou. Dans ce cas, vous pouvez la <a href="guide-numeroter-pages-pdf.html">refaire proprement</a> sur le fichier final, à condition que l'ancien numéro ne soit pas déjà imprimé dans la page.</li>
+      </ul>
+      <p>Si vous avez retiré une page pour des raisons de confidentialité, gardez à l'esprit que seul le fichier téléchargé est concerné : l'original, lui, contient toujours la page. Évitez de l'envoyer par erreur.</p>` },
+    { id: 'alternatives', h2: 'Supprimer, extraire, réorganiser : que choisir ?', html: `
+      <p>Les trois outils se ressemblent, mais le bon choix dépend de ce que vous voulez garder :</p>
+      <ul>
+        <li><strong>Vous voulez enlever quelques pages</strong> et garder le reste : l'outil de suppression suffit.</li>
+        <li><strong>Vous voulez garder seulement quelques pages</strong> et jeter le reste : il est plus rapide d'<a href="guide-extraire-pages-pdf.html">extraire ces pages</a> avec l'outil <a href="diviser-pdf.html">Diviser un PDF</a>.</li>
+        <li><strong>Vous voulez aussi changer l'ordre ou redresser une page</strong> : utilisez <a href="organiser-pdf.html">Pivoter et réorganiser</a>, qui permet de supprimer en même temps.</li>
+      </ul>
+      <p>Si le but est de cacher une phrase ou un montant plutôt qu'une page entière, l'éditeur de <a href="modifier-pdf.html">Modifier un PDF</a> propose de masquer une zone. Ce n'est pas la même chose que de retirer une page : vérifiez toujours le résultat avant de partager.</p>` },
+  ],
+  faq: [
+    ["Peut-on supprimer plusieurs pages d'un coup ?", "Oui. Marquez toutes les pages à retirer avant de cliquer sur « Télécharger le PDF ». Seule contrainte : conserver au moins une page."],
+    ["Puis-je annuler une suppression ?", "Tant que vous n'avez pas téléchargé le fichier, oui : cliquez de nouveau sur la page grisée pour la restaurer. Une fois le PDF téléchargé, votre original reste intact, vous pouvez donc recommencer."],
+    ["La qualité du reste du document change-t-elle ?", "Non. Les autres pages gardent leur mise en page et leur contenu ; seules les pages retirées disparaissent."],
+    ["Faut-il installer un logiciel ou créer un compte ?", "Non. L'outil fonctionne dans le navigateur, sur ordinateur comme sur téléphone, et vos fichiers ne quittent pas votre appareil."],
+  ],
+  related: ['guide-extraire-pages-pdf.html', 'guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-reduire-taille-pdf-email.html'],
 }
 ];
