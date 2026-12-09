@@ -60,6 +60,12 @@ const AD_CLIENT = 'ca-pub-6967798764079911';
 const AD_SLOT = '3001119035';   // bloc « pdfgratuit-principal »
 const ad = (id) => `<aside class="ad-slot" data-slot="${id}" aria-label="Publicité"><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></aside>`;
 
+// Cloudflare sert les pages sans « .html » (et redirige x.html -> x) : liens, canonical et sitemap utilisent l'adresse finale.
+const cleanUrls = (html) => html
+  .replace(/(href=")index\.html(#[^"]*)?"/g, (m, a, h) => `${a}/${h || ''}"`)
+  .replace(/(href=")([a-z0-9-]+)\.html(#[^"]*)?"/g, '$1$2$3"')
+  .replace(new RegExp(SITE.replace(/[.]/g, '\\.') + '/index\\.html', 'g'), SITE + '/')
+  .replace(new RegExp('(' + SITE.replace(/[.]/g, '\\.') + '/[a-z0-9-]+)\\.html', 'g'), '$1');
 const page = ({ file, title, desc, cur, body, mode, script, ld }) => {
   const html = `<!DOCTYPE html>
 <html lang="fr">
@@ -84,7 +90,7 @@ ${script ? script : ''}
 </body>
 </html>
 `;
-  writeFileSync(OUT + file, html);
+  writeFileSync(OUT + file, cleanUrls(html));
 };
 
 const RELATED = [
@@ -840,7 +846,7 @@ page({
 // ---------------- SEO ----------------
 const urls = ['', 'modifier-pdf.html', 'signer-pdf.html', 'fusionner-pdf.html', 'organiser-pdf.html', 'compresser-pdf.html', 'diviser-pdf.html', 'pdf-en-jpg.html', 'numeroter-pages-pdf.html', 'filigrane-pdf.html', 'jpg-en-pdf.html', 'supprimer-page-pdf.html', 'remplir-formulaire-pdf.html', 'signer-pdf-telephone.html', 'guides.html', ...GUIDES.map((g) => g.file), 'contact.html', 'confidentialite.html', 'mentions-legales.html'];
 const lastmod = (u) => { const g = GUIDES.find((x) => x.file === u); if (g) return mod(g); if (u === 'guides.html' || u === '') return GUIDES.map(mod).sort().at(-1); return ''; };
-writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc>${lastmod(u) ? `<lastmod>${lastmod(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u.replace(/\.html$/, '')}</loc>${lastmod(u) ? `<lastmod>${lastmod(u)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 
 // Cache navigateur : polices et images versionnées à long terme, CSS/JS (paramètre ?v=) une journée
 writeFileSync(OUT + '_headers', `/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n/vendor/*\n  Cache-Control: public, max-age=2592000\n/css/*\n  Cache-Control: public, max-age=86400\n/js/*\n  Cache-Control: public, max-age=3600, stale-while-revalidate=86400\n`);
