@@ -463,5 +463,69 @@ export const GUIDES = [
     ["Faut-il installer un logiciel ou créer un compte ?", "Non. L'outil fonctionne dans le navigateur, sur ordinateur comme sur téléphone, et vos fichiers ne quittent pas votre appareil."],
   ],
   related: ['guide-extraire-pages-pdf.html', 'guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-signer-devis-bon-pour-accord-pdf.html',
+  cat: 'signature',
+  short: 'Signer un devis « bon pour accord » en PDF',
+  title: 'Signer un devis en PDF : « bon pour accord » sans imprimer',
+  desc: "Signer un devis reçu en PDF et le renvoyer : ajouter la mention « bon pour accord », la date et votre signature à l'écran, vérifier le document et garder une preuve.",
+  h1: 'Signer un devis en PDF avec la mention « bon pour accord »',
+  lead: "Un artisan ou un prestataire vous envoie un devis en PDF et demande de le renvoyer signé ? Inutile d'imprimer : vous pouvez ajouter votre signature, la date et la mention « bon pour accord » directement sur le fichier, puis le renvoyer par e-mail.",
+  tool: ['signer-pdf.html', 'Signer mon devis'],
+  also: ['modifier-pdf.html'],
+  sections: [
+    { id: 'avant', h2: 'Avant de signer : relire le devis', html: `
+      <p>Une signature sur un devis vaut en général acceptation de ce qui est écrit. Prenez donc cinq minutes avant de cliquer :</p>
+      <ul>
+        <li>Vérifiez que la <strong>description des travaux ou de la prestation</strong> correspond à ce dont vous avez parlé.</li>
+        <li>Contrôlez les <strong>prix, la TVA et le total</strong>, ainsi que les conditions de paiement (acompte, échéances).</li>
+        <li>Repérez les <strong>dates</strong> : durée de validité du devis, délai de réalisation annoncé.</li>
+        <li>Lisez les conditions générales jointes, souvent en dernière page.</li>
+      </ul>
+      <p>Si un point vous gêne, demandez un devis corrigé plutôt que de signer en espérant arranger les choses plus tard.</p>` },
+    { id: 'etapes', h2: 'Signer le devis en 5 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="signer-pdf.html">Signer un PDF</a> et choisissez le devis reçu. Le fichier reste dans votre navigateur.</li>
+        <li>Créez votre signature : dessinez-la, tapez votre nom ou importez une photo de votre signature (voir <a href="guide-signer-pdf-sans-imprimer.html">les trois méthodes</a>).</li>
+        <li>Placez-la dans l'encadré prévu, souvent intitulé « Signature du client » ou « Bon pour accord », en bas de la dernière page.</li>
+        <li>Avec l'outil de texte, écrivez la mention demandée, par exemple « Bon pour accord », puis la date et, si le devis le prévoit, le lieu. Rapprochez ces éléments de la signature.</li>
+        <li>Téléchargez le PDF signé et contrôlez-le en entier avant de l'envoyer.</li>
+      </ol>
+      <p>Le devis d'origine n'est pas modifié : vous obtenez un nouveau fichier. Si le devis compte plusieurs pages et que le prestataire demande de les parapher, collez vos initiales ou votre signature en réduit au bas de chaque page.</p>` },
+    { id: 'mention', h2: 'La mention manuscrite : à quoi faut-il faire attention ?', html: `
+      <p>Beaucoup de devis demandent « la date, la signature et la mention Bon pour accord ». Faites exactement ce qui est écrit dans le document, sans reformuler. Certains devis (travaux, démarchage, contrats particuliers) imposent des mentions précises ou un formulaire de rétractation : ces règles dépendent du type de contrat et ne sont pas du ressort d'un simple outil de signature.</p>
+      <p>En cas de doute sur ce que vous êtes tenu d'écrire, ou sur la forme de signature acceptée, posez la question au prestataire. Pour les cas sensibles, rapprochez-vous d'une association de consommateurs ou d'un professionnel du droit. Ce guide est informatif et ne remplace pas un conseil juridique.</p>` },
+    { id: 'envoi', h2: 'Renvoyer le devis et garder une preuve', html: `
+      <ul>
+        <li><strong>Nommez le fichier clairement</strong> : devis-nom-du-prestataire-signe.pdf est plus lisible que « scan0042 ».</li>
+        <li>Si le fichier est trop lourd pour la messagerie, <a href="guide-reduire-taille-pdf-email.html">réduisez sa taille</a> avant l'envoi.</li>
+        <li>Envoyez-le <strong>depuis votre adresse habituelle</strong> et conservez le message envoyé : il montre la date de l'envoi.</li>
+        <li>Gardez sur votre appareil une copie du devis signé, ainsi que la version d'origine reçue.</li>
+        <li>Demandez au prestataire de confirmer la réception ou de vous renvoyer le devis contresigné.</li>
+      </ul>` },
+    { id: 'telephone', h2: 'Signer depuis son téléphone', html: `
+      <p>Le devis arrive souvent en pièce jointe d'un e-mail ou d'un SMS, et vous n'êtes pas devant un ordinateur. Pas de problème : l'outil fonctionne dans le navigateur du téléphone. Enregistrez d'abord la pièce jointe sur l'appareil, ouvrez la page de l'outil, choisissez le fichier, puis signez du bout du doigt. Pour un résultat net, tournez le téléphone en mode paysage au moment de dessiner la signature et zoomez sur la page avant de la placer. Le détail est dans la page <a href="signer-pdf-telephone.html">Signer un PDF sur téléphone</a>.</p>
+      <p>Après le téléchargement, le PDF signé se trouve dans les téléchargements du téléphone : joignez-le à votre réponse depuis la messagerie, en vérifiant bien le nom du fichier.</p>` },
+    { id: 'plusieurs', h2: 'Un devis, plusieurs pages, plusieurs signataires', html: `
+      <p>Certains devis demandent deux signatures, par exemple celle de chaque membre d'un couple, ou celle du client et celle du prestataire. Le plus simple : le premier signataire place sa signature et envoie le PDF au suivant, qui la rajoute sur le fichier reçu, à l'endroit prévu. Chacun télécharge ensuite le dernier fichier : celui-ci doit contenir toutes les signatures. Évitez de faire signer des copies séparées, qui compliquent le suivi.</p>
+      <p>Si le devis est accompagné de pièces annexes (plan, fiche technique, conditions générales) que vous souhaitez renvoyer en un seul envoi, vous pouvez les <a href="fusionner-pdf.html">rassembler dans un seul PDF</a> avant de signer. Vérifiez alors l'ordre des pages et que la page de signature reste bien lisible.</p>` },
+    { id: 'erreurs', h2: 'Les petites erreurs à éviter', html: `
+      <ul>
+        <li><strong>Signer sur la mauvaise page</strong> : l'encadré de signature est parfois sur l'avant-dernière page.</li>
+        <li><strong>Couvrir du texte</strong> : une signature trop grande peut masquer une ligne importante. Réduisez-la avec la poignée de redimensionnement.</li>
+        <li><strong>Oublier la date</strong>, alors qu'elle sert à dater votre accord par rapport à la durée de validité du devis.</li>
+        <li><strong>Envoyer la mauvaise version</strong> : vérifiez que le fichier joint est bien celui qui contient votre signature.</li>
+        <li><strong>Laisser traîner l'image de sa signature</strong> : ne la diffusez pas, une image peut être réutilisée.</li>
+      </ul>
+      <p>Pour un devis que vous émettez vous-même et qu'un client doit signer, vous pouvez aussi corriger une faute ou un montant dans votre fichier avec <a href="modifier-pdf.html">Modifier un PDF</a> avant de l'envoyer. Les devis élevés ou à enjeu important méritent parfois une signature électronique via un prestataire spécialisé, plus solide en cas de litige.</p>` },
+  ],
+  faq: [
+    ["Un devis signé en PDF est-il valable ?", "Une signature posée sur un PDF est une signature électronique simple, couramment acceptée pour les devis. Si le prestataire ou la situation exige un niveau de preuve plus élevé, il vous l'indiquera. En cas de doute, demandez-lui avant de signer."],
+    ["Dois-je écrire « bon pour accord » à la main ?", "Écrivez la mention telle qu'elle est demandée sur le devis. Sur un PDF, vous pouvez la taper avec l'outil de texte. Si le prestataire exige une mention manuscrite précise, dites-le lui : il vous indiquera ce qu'il accepte."],
+    ["Puis-je modifier le devis avant de le signer ?", "Ce n'est pas une bonne idée : modifier un document qui n'est pas le vôtre peut créer un litige. Demandez plutôt un devis corrigé au prestataire."],
+    ["Mon devis est-il envoyé quelque part pendant la signature ?", "Non. Le fichier est traité dans votre navigateur et n'est jamais envoyé sur un serveur du site."],
+  ],
+  related: ['guide-signer-pdf-sans-imprimer.html', 'guide-signer-contrat-location-pdf.html', 'guide-reduire-taille-pdf-email.html'],
 }
 ];
