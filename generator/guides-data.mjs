@@ -527,5 +527,69 @@ export const GUIDES = [
     ["Mon devis est-il envoyé quelque part pendant la signature ?", "Non. Le fichier est traité dans votre navigateur et n'est jamais envoyé sur un serveur du site."],
   ],
   related: ['guide-signer-pdf-sans-imprimer.html', 'guide-signer-contrat-location-pdf.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-pivoter-page-pdf.html',
+  cat: 'pages',
+  short: 'Faire pivoter une page d\'un PDF (scan à l\'envers ou couché)',
+  title: "Comment faire pivoter une page d'un PDF (gratuit, en ligne)",
+  desc: "Une page de PDF est couchée ou à l'envers après un scan ? Pivotez une seule page ou tout le document, vérifiez le résultat et enregistrez un fichier bien orienté.",
+  h1: "Faire pivoter une page d'un PDF, ou tout le document",
+  lead: "Vous ouvrez un PDF et une page est couchée sur le côté ou la tête en bas ? Pas besoin de rescanner : vous pouvez tourner uniquement cette page, ou tout le document, puis enregistrer un nouveau fichier. Voici comment faire, dans quel sens tourner et quels pièges éviter.",
+  tool: ['organiser-pdf.html', 'Pivoter mes pages'],
+  sections: [
+    { id: 'pourquoi', h2: 'Pourquoi une page de PDF est-elle mal orientée ?', html: `
+      <p>Le problème vient presque toujours de la façon dont le document a été créé. Quelques cas courants :</p>
+      <ul>
+        <li><strong>Le scanner d'une imprimante multifonction</strong> a numérisé une feuille posée à l'envers ou dans le mauvais sens dans le chargeur automatique.</li>
+        <li><strong>Une photo de document</strong> prise en tenant le téléphone à l'horizontale puis convertie en PDF : la page apparaît couchée.</li>
+        <li><strong>Un document mélangeant portrait et paysage</strong> (un tableau large au milieu d'un courrier, par exemple) dont certaines pages ont été tournées et d'autres non.</li>
+        <li><strong>Un assemblage de plusieurs fichiers</strong> venant de sources différentes, où une seule pièce est restée dans le mauvais sens.</li>
+      </ul>
+      <p>Dans tous ces cas, le contenu est correct : seule l'orientation d'affichage de la page est à corriger.</p>` },
+    { id: 'etapes', h2: 'Pivoter une ou plusieurs pages en 4 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="organiser-pdf.html">Pivoter et réorganiser</a> et choisissez votre PDF. Il reste dans votre navigateur et n'est envoyé nulle part.</li>
+        <li>Les pages s'affichent en <strong>miniatures</strong>. Repérez celles qui sont mal orientées : sur chacune, un bouton ↺ tourne la page vers la gauche, un bouton ↻ vers la droite.</li>
+        <li>Cliquez autant de fois que nécessaire. Un clic correspond à un quart de tour ; deux clics retournent une page qui était à l'envers. La miniature se met à jour immédiatement, ce qui permet de vérifier avant d'enregistrer.</li>
+        <li>Si c'est tout le document qui est couché, le bouton « Tout pivoter » évite de traiter chaque page. Cliquez ensuite sur « Télécharger le PDF ».</li>
+      </ol>
+      <p>Le fichier d'origine n'est pas modifié : vous obtenez un nouveau PDF. Le texte et les images ne sont pas retouchés, seule l'orientation de chaque page change.</p>` },
+    { id: 'sens', h2: 'Dans quel sens tourner la page ?', html: `
+      <p>Un petit repère évite de tâtonner :</p>
+      <ul>
+        <li>Le <strong>haut du texte est à gauche</strong> de l'écran : tournez vers la droite (↻).</li>
+        <li>Le <strong>haut du texte est à droite</strong> : tournez vers la gauche (↺).</li>
+        <li>Le texte est <strong>la tête en bas</strong> : deux quarts de tour, dans le sens que vous voulez.</li>
+      </ul>
+      <p>Si vous vous trompez, il suffit de cliquer dans l'autre sens : tant que vous n'avez pas téléchargé le fichier, rien n'est définitif. Servez-vous des miniatures pour confirmer que le texte se lit bien de gauche à droite et de haut en bas.</p>` },
+    { id: 'mixte', h2: 'Documents mêlant portrait et paysage', html: `
+      <p>Certains documents contiennent volontairement des pages en paysage : un plan, un tableau, un planning. Ne tournez pas une page paysage qui se lit déjà normalement : elle est correctement orientée, même au milieu de pages en portrait.</p>
+      <p>Posez-vous la question du lecteur : celui qui ouvrira le fichier doit pouvoir lire chaque page sans incliner son écran. Pour un dossier destiné à une administration, un bailleur ou un recruteur, mieux vaut que chaque page soit lisible directement, quitte à tourner celles qui sont couchées.</p>` },
+    { id: 'apres', h2: 'Ce qu\'on fait souvent juste après', html: `
+      <p>Le pivotement va rarement seul. Dans le même outil, vous pouvez aussi :</p>
+      <ul>
+        <li><strong>Remettre les pages dans le bon ordre</strong> en les faisant glisser, ou avec les flèches ◀ ▶ sur téléphone. Le bouton « Inverser l'ordre » retourne tout le document, pratique quand un scan s'est fait en commençant par la dernière page.</li>
+        <li><strong>Retirer une page blanche ou en double</strong> avec la corbeille. Le guide <a href="guide-supprimer-page-pdf.html">Supprimer une page d'un PDF</a> détaille le principe, et un bouton permet de restaurer une page supprimée par erreur.</li>
+        <li><strong>Garder seulement certaines pages</strong> : voir <a href="guide-extraire-pages-pdf.html">Extraire des pages d'un PDF</a>.</li>
+        <li><strong>Ajouter ensuite les numéros de page</strong> une fois l'ordre définitif, avec l'outil <a href="numeroter-pages-pdf.html">Numéroter les pages</a>.</li>
+      </ul>
+      <p>Si le fichier est lourd après un scan, pensez à le <a href="compresser-pdf.html">compresser</a> avant de l'envoyer.</p>` },
+    { id: 'verifier', h2: 'Vérifier le fichier avant de l\'envoyer', html: `
+      <ul>
+        <li><strong>Ouvrez le PDF téléchargé</strong> dans votre lecteur habituel et parcourez-le de la première à la dernière page : c'est ce que verra le destinataire.</li>
+        <li><strong>Contrôlez les signatures et annotations</strong> si le document en contenait : elles doivent suivre la page et rester lisibles.</li>
+        <li><strong>Renommez le fichier</strong> de façon claire pour ne pas confondre l'ancienne et la nouvelle version, par exemple en ajoutant « redresse » à la fin du nom.</li>
+        <li><strong>Gardez l'original</strong> tant que vous n'êtes pas sûr du résultat.</li>
+      </ul>
+      <p>Si vous avez photographié un document avec votre téléphone, vous pouvez aussi éviter le problème en amont : tournez les photos avant de <a href="jpg-en-pdf.html">les convertir en PDF</a>. Le guide sur le <a href="guide-photos-justificatifs-pdf-dossier-location.html">regroupement de justificatifs photographiés</a> donne des conseils de prise de vue.</p>` },
+  ],
+  faq: [
+    ["Peut-on tourner une seule page sans toucher aux autres ?", "Oui. Chaque page a ses propres boutons de rotation sous sa miniature : seule celle sur laquelle vous cliquez est tournée."],
+    ["Le texte du PDF reste-t-il sélectionnable après la rotation ?", "Oui. La rotation change seulement l'orientation d'affichage de la page, le contenu n'est pas converti en image."],
+    ["Pourquoi mon lecteur PDF affiche-t-il la page bien alors que l'autre la montre de travers ?", "Certains lecteurs permettent de tourner l'affichage temporairement, sans modifier le fichier. Pour que la correction soit permanente et visible chez le destinataire, enregistrez un nouveau PDF avec la page tournée."],
+    ["Mon fichier est-il envoyé sur un serveur ?", "Non. Le traitement se fait dans votre navigateur, le document ne quitte pas votre appareil."],
+  ],
+  related: ['guide-supprimer-page-pdf.html', 'guide-extraire-pages-pdf.html', 'guide-numeroter-pages-pdf.html'],
 }
 ];
