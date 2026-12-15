@@ -198,6 +198,7 @@ export const GUIDES = [
   h1: 'Regrouper ses justificatifs en un seul PDF pour un dossier de location',
   lead: "Un propriétaire ou une agence demande « un dossier complet en un seul PDF » ? Voici comment transformer les photos de vos justificatifs en un document propre, lisible et sécurisé, sans application à installer.",
   tool: ['jpg-en-pdf.html', 'Convertir mes photos en PDF'],
+  also: ['fusionner-pdf.html'],
   sections: [
     { id: 'documents', h2: 'Quels documents prévoir ?', html: `
       <p>Un dossier de location comporte en général : une pièce d'identité, un justificatif de domicile, des justificatifs de revenus (bulletins de salaire, avis d'imposition) et un justificatif de situation professionnelle. <strong>La loi encadre la liste des pièces qu'un bailleur peut demander</strong> : il ne peut pas exiger n'importe quel document. En cas de doute, consultez les informations officielles sur le site de l'administration ou de votre ADIL.</p>` },
@@ -291,6 +292,7 @@ export const GUIDES = [
   h1: 'Comment extraire une page d\'un PDF',
   lead: "Un relevé de 40 pages dont vous n'avez besoin que d'une ? Un scan qui regroupe plusieurs documents ? Voici comment isoler les pages utiles en quelques secondes, sans installer de logiciel.",
   tool: ['diviser-pdf.html', 'Extraire mes pages'],
+  also: ['organiser-pdf.html'],
   sections: [
     { id: 'etapes', h2: 'Extraire des pages en 3 étapes', html: `
       <ol>
@@ -360,6 +362,7 @@ export const GUIDES = [
   h1: 'Comment numéroter les pages d\'un PDF',
   lead: "Mémoire, dossier de candidature, contrat, documents fusionnés : un PDF sans numéros est difficile à citer. Voici comment les ajouter rapidement, sans Word ni Acrobat.",
   tool: ['numeroter-pages-pdf.html', 'Numéroter mon PDF'],
+  also: ['organiser-pdf.html'],
   sections: [
     { id: 'etapes', h2: 'Ajouter les numéros en 3 étapes', html: `
       <ol>
@@ -591,5 +594,76 @@ export const GUIDES = [
     ["Mon fichier est-il envoyé sur un serveur ?", "Non. Le traitement se fait dans votre navigateur, le document ne quitte pas votre appareil."],
   ],
   related: ['guide-supprimer-page-pdf.html', 'guide-extraire-pages-pdf.html', 'guide-numeroter-pages-pdf.html'],
+},
+{
+  file: 'guide-fusionner-plusieurs-pdf.html',
+  cat: 'pages',
+  short: 'Fusionner plusieurs PDF en un seul fichier',
+  title: 'Comment fusionner plusieurs PDF en un seul (gratuit, en ligne)',
+  desc: "Assemblez plusieurs PDF et images en un seul fichier, dans le bon ordre : étapes, vérifications avant l'envoi, poids du fichier et pièges à éviter.",
+  h1: 'Fusionner plusieurs PDF en un seul document',
+  lead: "Pour fusionner plusieurs PDF, il suffit de les ajouter dans un outil de fusion, de les mettre dans l'ordre voulu et de télécharger le fichier unique obtenu. Voici la marche à suivre, comment ajouter des photos au passage, et ce qu'il faut vérifier avant d'envoyer le résultat.",
+  tool: ['fusionner-pdf.html', 'Fusionner mes PDF'],
+  also: ['organiser-pdf.html'],
+  sections: [
+    { id: 'quand', h2: 'Quand a-t-on besoin de fusionner des PDF ?', html: `
+      <p>Un seul fichier est souvent plus pratique qu'une pile de pièces jointes :</p>
+      <ul>
+        <li>un formulaire en ligne qui n'accepte <strong>qu'un seul document</strong> ;</li>
+        <li>un <strong>dossier</strong> (candidature, location, inscription) où l'ordre des pièces compte ;</li>
+        <li>une <strong>facture avec ses justificatifs</strong>, ou un rapport dont les chapitres ont été rédigés séparément ;</li>
+        <li>l'archivage de documents qui vont ensemble, pour les retrouver d'un coup.</li>
+      </ul>
+      <p>Si l'organisme demande expressément un fichier par pièce, suivez sa consigne : ne fusionnez que lorsque c'est possible ou demandé.</p>` },
+    { id: 'etapes', h2: 'Fusionner ses PDF en 5 étapes', html: `
+      <ol>
+        <li><strong>Rassemblez vos fichiers</strong> au même endroit (un dossier sur le bureau, ou le dossier « Téléchargements » de votre téléphone).</li>
+        <li>Ouvrez l'outil <a href="fusionner-pdf.html">Fusionner des PDF</a> et déposez-y les fichiers, ou choisissez-les depuis votre appareil. Vous pouvez en ajouter d'autres ensuite avec « Ajouter des fichiers ».</li>
+        <li><strong>Mettez-les dans l'ordre</strong> : faites glisser chaque fichier dans la liste, ou utilisez les flèches ↑ et ↓. Le PDF final suivra cet ordre, de haut en bas.</li>
+        <li>Cliquez sur « Fusionner ». Le document est assemblé dans votre navigateur : vos fichiers ne sont pas envoyés sur un serveur.</li>
+        <li>Téléchargez le résultat, puis <strong>ouvrez-le et feuilletez-le</strong> avant de l'utiliser.</li>
+      </ol>
+      <p>Le texte, les images et la mise en page de chaque page sont repris tels quels : la fusion ne retouche pas le contenu.</p>` },
+    { id: 'images', h2: 'Ajouter des photos ou des scans au passage', html: `
+      <p>L'outil accepte aussi des images JPG et PNG. Chaque image devient une page du PDF, ajustée au format A4. C'est pratique pour un document que vous n'avez qu'en photo : inutile de le convertir d'abord.</p>
+      <p>Pour plusieurs photos à assembler avec soin (cadrage, lisibilité, ordre des pages), le guide <a href="guide-photos-justificatifs-pdf-dossier-location.html">Transformer ses photos de justificatifs en un seul PDF</a> donne des conseils de prise de vue. Si vous n'avez que des images, l'outil <a href="jpg-en-pdf.html">JPG en PDF</a> convient aussi.</p>` },
+    { id: 'ordre', h2: 'Choisir l\'ordre des documents', html: `
+      <p>Placez en premier ce que le lecteur doit voir tout de suite : la lettre d'accompagnement, la page de synthèse ou le formulaire principal. Les pièces justificatives viennent ensuite, dans l'ordre où elles sont citées ou demandées.</p>
+      <p>Un petit réflexe : écrivez la liste des pièces attendues, puis cochez-les dans le PDF final. C'est le moyen le plus simple de ne rien oublier. Si une pièce a été oubliée, il suffit de relancer la fusion en ajoutant le fichier manquant.</p>` },
+    { id: 'telephone', h2: 'Fusionner depuis un téléphone', html: `
+      <p>L'outil fonctionne dans le navigateur d'un smartphone, sans application à installer. Quelques conseils pour éviter les mauvaises surprises :</p>
+      <ul>
+        <li>Choisissez vos fichiers depuis le gestionnaire de fichiers (« Fichiers » sur iPhone, « Téléchargements » sur Android) : les pièces jointes reçues par e-mail ou messagerie doivent d'abord être enregistrées sur l'appareil.</li>
+        <li>Sur un petit écran, les flèches ↑ et ↓ sont plus fiables que le glisser-déposer pour changer l'ordre.</li>
+        <li>Si vous assemblez beaucoup de pages ou de grosses photos, le téléphone peut manquer de mémoire : fusionnez alors par petits groupes, puis assemblez les résultats.</li>
+      </ul>` },
+    { id: 'exemples', h2: 'Trois situations concrètes', html: `
+      <p><strong>Un dossier de candidature.</strong> Lettre, CV, diplômes : l'ordre compte et un seul fichier est souvent demandé. Le guide <a href="guide-fusionner-cv-lettre-motivation-pdf.html">Fusionner son CV et sa lettre de motivation</a> détaille ce cas.</p>
+      <p><strong>Une facture et ses justificatifs.</strong> Mettez la facture en première page, puis les tickets ou bons de livraison photographiés. Le destinataire retrouve tout au même endroit, et vous n'avez qu'un fichier à archiver. Pensez à donner au fichier un nom qui permette de le retrouver des mois plus tard, avec la date et le nom du fournisseur.</p>
+      <p><strong>Un dossier de location ou d'inscription.</strong> Les pièces sont souvent des photos prises à la volée. Redressez-les, vérifiez qu'elles sont lisibles, puis assemblez-les dans l'ordre demandé par l'annonce ou le formulaire. Les règles précises (pièces exigées, taille maximale) dépendent de chaque organisme : reportez-vous à sa notice ou à son site officiel.</p>` },
+    { id: 'verifier', h2: 'Vérifier avant d\'envoyer', html: `
+      <ul>
+        <li><strong>Pages dans le bon sens</strong> : une page scannée couchée se corrige avec le guide <a href="guide-pivoter-page-pdf.html">Faire pivoter une page d'un PDF</a>.</li>
+        <li><strong>Pages inutiles</strong> : blanches, en double ou hors sujet. Voir <a href="guide-supprimer-page-pdf.html">Supprimer une page d'un PDF</a>.</li>
+        <li><strong>Lisibilité</strong> : zoomez sur les pièces issues de photos pour vérifier que les chiffres et les dates se lisent bien.</li>
+        <li><strong>Nom du fichier</strong> : explicite, par exemple <code>Nom-Prenom-dossier-complet.pdf</code>, plutôt que <code>fusion(3).pdf</code>.</li>
+        <li><strong>Poids</strong> : beaucoup de formulaires et de messageries limitent la taille des pièces jointes, sans que cette limite soit toujours affichée. Si le fichier est lourd, passez-le par <a href="compresser-pdf.html">Compresser un PDF</a>, en lisant bien le guide <a href="guide-reduire-taille-pdf-email.html">Réduire la taille d'un PDF pour l'envoyer par e-mail</a> (la compression forte transforme les pages en images).</li>
+      </ul>` },
+    { id: 'limites', h2: 'Ce que la fusion ne fait pas', html: `
+      <ul>
+        <li><strong>Elle ne protège pas le document</strong> : si vous fusionnez des pièces d'identité, ajoutez d'abord un <a href="guide-filigrane-pdf-pieces-identite.html">filigrane</a> pour limiter les réutilisations.</li>
+        <li><strong>Elle ne conserve pas forcément tout ce qui est propre à un fichier</strong> (certains formulaires interactifs, par exemple) : si un formulaire doit être rempli, remplissez-le avant de l'assembler.</li>
+        <li><strong>Elle ne remplace pas la consigne de l'organisme</strong> : format, taille et nombre de fichiers demandés priment.</li>
+      </ul>
+      <p>Pour l'opération inverse, garder seulement certaines pages d'un document déjà assemblé, voir <a href="guide-extraire-pages-pdf.html">Extraire des pages d'un PDF</a>.</p>` },
+  ],
+  faq: [
+    ["Y a-t-il une limite au nombre de fichiers à fusionner ?", "Le site n'impose aucune limite. La seule contrainte est la mémoire de votre appareil : pour de très gros documents, un ordinateur est plus confortable qu'un téléphone."],
+    ["Puis-je changer l'ordre après avoir ajouté les fichiers ?", "Oui, tant que vous n'avez pas cliqué sur « Fusionner » : glissez les fichiers dans la liste ou utilisez les flèches. Après la fusion, vous pouvez réordonner les pages avec l'outil Pivoter et réorganiser."],
+    ["Peut-on mélanger des PDF et des photos ?", "Oui. Les images JPG et PNG sont ajoutées comme des pages au format A4, entre vos PDF, à l'endroit que vous indiquez."],
+    ["Mes documents sont-ils envoyés sur un serveur ?", "Non. L'assemblage se fait dans votre navigateur, vos fichiers restent sur votre appareil."],
+  ],
+  related: ['guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html'],
 }
+
 ];
