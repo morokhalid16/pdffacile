@@ -664,6 +664,84 @@ export const GUIDES = [
     ["Mes documents sont-ils envoyés sur un serveur ?", "Non. L'assemblage se fait dans votre navigateur, vos fichiers restent sur votre appareil."],
   ],
   related: ['guide-fusionner-cv-lettre-motivation-pdf.html', 'guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html'],
+},
+{
+  file: 'guide-envoyer-justificatif-pdf-administration.html',
+  cat: 'demarches',
+  short: 'Envoyer un justificatif en PDF à une administration',
+  title: 'Envoyer un justificatif en PDF à une administration (sans refus)',
+  desc: "CAF, mutuelle, France Travail, impôts : préparez un justificatif en PDF lisible, léger et bien nommé pour qu'il soit accepté du premier coup en ligne.",
+  h1: 'Envoyer un justificatif en PDF à une administration ou à un organisme',
+  lead: "Pour qu'un justificatif envoyé en ligne soit accepté du premier coup, il doit être lisible, complet, dans le bon format et sous la limite de poids du site. Voici comment préparer vos pièces en PDF, étape par étape, avec les vérifications qui évitent les allers-retours.",
+  tool: ['jpg-en-pdf.html', 'Transformer mes photos en PDF'],
+  also: ['fusionner-pdf.html', 'compresser-pdf.html'],
+  sections: [
+    { id: 'pourquoi', h2: 'Pourquoi un justificatif est-il refusé ?', html: `
+      <p>Les messages de refus se ressemblent d'un organisme à l'autre, et les causes sont presque toujours les mêmes :</p>
+      <ul>
+        <li><strong>Document illisible</strong> : photo floue, sombre, coupée sur un bord, ou prise de travers.</li>
+        <li><strong>Document incomplet</strong> : seule la première page d'un avis ou d'un contrat a été envoyée, alors que la suite contient l'information utile.</li>
+        <li><strong>Format ou poids non acceptés</strong> : le portail attend un PDF, ou refuse les fichiers trop volumineux.</li>
+        <li><strong>Mauvaise pièce</strong> : un document qui ressemble à celui demandé mais qui n'est pas le bon (autre période, autre titulaire).</li>
+        <li><strong>Pièces mélangées</strong> : plusieurs justificatifs dans un fichier alors que le site demande un fichier par pièce, ou l'inverse.</li>
+      </ul>
+      <p>Chaque organisme fixe ses propres règles (types de fichiers, taille maximale, nombre de pièces). Elles sont généralement indiquées sur la page de dépôt ou dans l'aide du site concerné : lisez-les avant de préparer vos fichiers, et ne vous fiez pas à ce guide pour les connaître. Il est informatif et ne remplace pas les consignes officielles.</p>` },
+    { id: 'preparer', h2: 'Avant de commencer : repérez ce qui est demandé', html: `
+      <p>Prenez deux minutes pour noter, sur papier ou dans un fichier texte, les points suivants tels qu'ils figurent sur le site :</p>
+      <ul>
+        <li>la <strong>liste exacte des pièces</strong> attendues pour votre démarche ;</li>
+        <li>les <strong>formats acceptés</strong> (PDF seul, ou PDF et images) ;</li>
+        <li>la <strong>taille maximale</strong> par fichier, si elle est indiquée ;</li>
+        <li>si l'on demande <strong>un fichier par pièce</strong> ou un document unique ;</li>
+        <li>la <strong>période</strong> concernée (par exemple les derniers mois, une année précise).</li>
+      </ul>
+      <p>Cette liste devient votre feuille de route : vous cocherez chaque ligne à mesure que le fichier correspondant est prêt.</p>` },
+    { id: 'etapes', h2: 'Préparer un justificatif en PDF en 6 étapes', html: `
+      <ol>
+        <li><strong>Récupérez la pièce en bon état.</strong> Si le document existe déjà en PDF (bulletin téléchargé, attestation reçue par e-mail), utilisez ce fichier plutôt qu'une photo de son impression : il sera plus net et plus léger.</li>
+        <li><strong>Si vous n'avez que du papier, photographiez-le correctement</strong> : surface plane, lumière du jour, page entière dans le cadre, texte droit. Faites une photo par page, recto et verso si nécessaire.</li>
+        <li><strong>Convertissez les photos en PDF</strong> avec l'outil <a href="jpg-en-pdf.html">JPG en PDF</a> : chaque image devient une page A4, dans l'ordre que vous choisissez.</li>
+        <li><strong>Assemblez les pages d'une même pièce</strong> avec <a href="fusionner-pdf.html">Fusionner des PDF</a> (par exemple le recto et le verso, ou les trois pages d'un contrat), si le site attend un seul fichier par justificatif.</li>
+        <li><strong>Ôtez ce qui est en trop</strong> : page blanche, doublon, page de garde sans intérêt, avec <a href="supprimer-page-pdf.html">Supprimer une page</a>. Une page à l'envers se redresse avec <a href="organiser-pdf.html">Pivoter et réorganiser</a>.</li>
+        <li><strong>Vérifiez le poids</strong> : s'il dépasse la limite, passez le fichier par <a href="compresser-pdf.html">Compresser un PDF</a> (voir plus bas).</li>
+      </ol>
+      <p>Tout se fait dans votre navigateur, sans application à installer : vos documents ne quittent pas votre appareil pendant ces opérations.</p>` },
+    { id: 'lisibilite', h2: 'Contrôler la lisibilité', html: `
+      <p>C'est la vérification la plus importante, et celle qu'on saute le plus souvent. Ouvrez le PDF final, zoomez à 100 % et relisez :</p>
+      <ul>
+        <li>les <strong>noms, adresses et dates</strong> : chaque caractère doit être net ;</li>
+        <li>les <strong>montants et numéros</strong> : un 3 qui ressemble à un 8 suffit à faire rejeter une pièce ;</li>
+        <li>les <strong>bords</strong> : aucune mention en bas ou sur les côtés ne doit être coupée ;</li>
+        <li>le <strong>sens des pages</strong> : toutes se lisent sans pencher la tête.</li>
+      </ul>
+      <p>Si la photo d'origine est floue, refaites-la : aucune compression ni conversion ne rendra net un texte qui ne l'est pas. Le guide <a href="guide-photos-justificatifs-pdf-dossier-location.html">Transformer ses photos de justificatifs en un seul PDF</a> détaille les bons gestes de prise de vue.</p>` },
+    { id: 'poids', h2: 'Respecter la limite de poids sans abîmer le document', html: `
+      <p>Une photo de smartphone pèse souvent plusieurs mégaoctets, et trois ou quatre pages cumulées dépassent vite la limite d'un portail. Pour alléger :</p>
+      <ul>
+        <li>Essayez d'abord un <strong>niveau de compression doux</strong> et regardez le résultat : le texte doit rester parfaitement lisible.</li>
+        <li>N'utilisez la compression forte qu'en dernier recours. Elle transforme les pages en images, ce qui allège beaucoup mais rend le texte non sélectionnable. Le guide <a href="guide-reduire-taille-pdf-email.html">Réduire la taille d'un PDF pour l'envoyer par e-mail</a> explique les différences.</li>
+        <li>Si le fichier reste trop gros parce qu'il regroupe beaucoup de pièces, <strong>scindez-le</strong> : <a href="diviser-pdf.html">Diviser un PDF</a> permet d'en tirer plusieurs fichiers plus petits, un par pièce.</li>
+      </ul>` },
+    { id: 'nommer', h2: 'Nommer et ranger ses fichiers', html: `
+      <p>Un nom clair vous évite de vous tromper au moment du dépôt, et facilite la vie du gestionnaire qui traitera votre dossier. Une convention simple fonctionne bien : <code>Nom-Prenom-type-de-piece-annee.pdf</code>, par exemple <code>Dupont-Marie-avis-imposition-2025.pdf</code>. Évitez les accents et les espaces si le site les gère mal, et bannissez les noms du genre <code>scan(2)-final-v3.pdf</code>.</p>
+      <p>Gardez ensuite tous les fichiers envoyés dans un même dossier, avec la date d'envoi. Si une question survient quelques mois plus tard, vous saurez exactement ce qui a été transmis.</p>` },
+    { id: 'confidentialite', h2: 'Protéger vos données personnelles', html: `
+      <ul>
+        <li><strong>N'envoyez que ce qui est demandé.</strong> Si un document contient des informations sans rapport avec votre démarche, demandez-vous s'il est vraiment nécessaire ou s'il existe une version plus restreinte (attestation, extrait).</li>
+        <li><strong>Passez par le canal officiel</strong> indiqué sur votre espace personnel plutôt que par un message dont vous n'êtes pas sûr de l'expéditeur. Un e-mail qui vous demande vos pièces d'identité en urgence peut être une tentative d'escroquerie : vérifiez en vous connectant vous-même au site de l'organisme.</li>
+        <li><strong>Pour une copie de pièce d'identité envoyée à un tiers</strong> (et non à une administration qui l'exige), ajoutez un filigrane précisant l'usage : voir <a href="guide-filigrane-pdf-pieces-identite.html">Ajouter un filigrane sur un PDF</a>.</li>
+      </ul>` },
+    { id: 'apres', h2: 'Après l\'envoi', html: `
+      <p>Vérifiez que le dépôt a bien été pris en compte : accusé de réception à l'écran, e-mail de confirmation, ou statut mis à jour dans votre espace. Faites une capture ou enregistrez la confirmation. Si la pièce est signalée comme non conforme, lisez le motif, corrigez le fichier concerné (souvent la lisibilité ou le poids) et redéposez-le, sans reprendre tout le dossier.</p>
+      <p>Lorsqu'un formulaire à compléter ou à signer est demandé en plus des justificatifs, remplissez-le d'abord avec <a href="remplir-formulaire-pdf.html">Remplir un formulaire</a> ou <a href="signer-pdf.html">Signer un PDF</a> : le guide <a href="guide-remplir-formulaire-administratif-pdf.html">Remplir un formulaire administratif en PDF</a> vous accompagne pas à pas.</p>` },
+  ],
+  faq: [
+    ["Une photo de mon document suffit-elle, ou faut-il un PDF ?", "Cela dépend du site : certains acceptent les images, d'autres exigent un PDF. Vérifiez la page de dépôt. Si un PDF est demandé, convertissez vos photos avec l'outil JPG en PDF."],
+    ["Faut-il un seul fichier ou un fichier par pièce ?", "Suivez la consigne du site. Si elle n'est pas précise, un fichier par pièce, bien nommé, est en général plus simple à traiter, mais ce choix dépend de l'organisme."],
+    ["Mon fichier est trop lourd : que faire ?", "Compressez-le avec un niveau doux, vérifiez que le texte reste lisible, puis envisagez de le diviser en plusieurs fichiers si la limite est toujours dépassée."],
+    ["Mes pièces sont-elles envoyées sur le site pdfgratuit.com ?", "Non. Les outils travaillent dans votre navigateur : vos fichiers restent sur votre appareil jusqu'à ce que vous les déposiez vous-même chez l'organisme."],
+  ],
+  related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html', 'guide-remplir-formulaire-administratif-pdf.html'],
 }
 
 ];
