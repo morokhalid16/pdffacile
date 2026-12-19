@@ -742,6 +742,79 @@ export const GUIDES = [
     ["Mes pièces sont-elles envoyées sur le site pdfgratuit.com ?", "Non. Les outils travaillent dans votre navigateur : vos fichiers restent sur votre appareil jusqu'à ce que vous les déposiez vous-même chez l'organisme."],
   ],
   related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html', 'guide-remplir-formulaire-administratif-pdf.html'],
+},
+{
+  file: 'guide-attestation-sur-honneur-pdf.html',
+  cat: 'demarches',
+  short: "Attestation sur l'honneur : la signer et l'envoyer en PDF",
+  title: "Attestation sur l'honneur en PDF : la signer et l'envoyer",
+  desc: "Une attestation sur l'honneur à signer sans imprimante ? Complétez-la, datez-la, signez-la en PDF et envoyez-la : étapes, erreurs à éviter, contrôles finaux.",
+  h1: "Attestation sur l'honneur : la compléter, la signer et l'envoyer en PDF",
+  lead: "Pour une attestation sur l'honneur, il faut un texte clair, une date, votre nom et une signature, puis un fichier PDF lisible que l'organisme accepte. Voici comment compléter et signer le document à l'écran, sans imprimer ni scanner, et ce qu'il faut contrôler avant de l'envoyer.",
+  tool: ['signer-pdf.html', 'Signer mon attestation'],
+  also: ['remplir-formulaire-pdf.html'],
+  sections: [
+    { id: 'quoi', h2: "À quoi sert une attestation sur l'honneur ?", html: `
+      <p>C'est une déclaration écrite, datée et signée, par laquelle vous affirmez qu'un fait est exact : par exemple que vous hébergez quelqu'un, que vous n'avez pas changé de situation, ou qu'un document est perdu. Les organismes la demandent quand aucune autre preuve n'existe ou en complément d'un dossier.</p>
+      <p>Comme vous y engagez votre parole, ne déclarez que ce qui est vrai et vérifiable. Les conséquences d'une fausse déclaration dépendent du cas : en cas de doute, renseignez-vous sur le site officiel de l'organisme ou auprès d'un service d'information juridique. Ce guide est informatif et ne remplace pas un conseil juridique.</p>` },
+    { id: 'modele', h2: 'Partir du bon document', html: `
+      <p>Selon la démarche, vous êtes dans l'un de ces deux cas :</p>
+      <ul>
+        <li><strong>L'organisme fournit un modèle</strong> (en PDF, sur son site ou dans votre espace en ligne). Utilisez-le tel quel : certains refusent les textes libres quand un modèle existe. Téléchargez-le depuis le site officiel, jamais depuis un site tiers qui le fait payer.</li>
+        <li><strong>Aucun modèle n'est imposé.</strong> Rédigez alors votre texte dans un traitement de texte, puis enregistrez-le ou exportez-le en PDF. Notre site ne crée pas de document à partir de rien : il sert à compléter, signer et préparer un PDF qui existe déjà.</li>
+      </ul>
+      <p>Une attestation libre comprend généralement : vos nom, prénom, date et lieu de naissance, votre adresse, la phrase précise que vous attestez, la mention du but (« pour servir et valoir ce que de droit », ou le nom de la démarche), la date, le lieu et la signature. Adaptez-la aux consignes reçues.</p>` },
+    { id: 'etapes', h2: "Compléter et signer l'attestation en 6 étapes", html: `
+      <ol>
+        <li><strong>Lisez le modèle en entier</strong> avant d'écrire : repérez les cases, les phrases à recopier et l'endroit prévu pour la signature.</li>
+        <li>Ouvrez l'outil <a href="remplir-formulaire-pdf.html">Remplir un formulaire</a> et choisissez votre PDF. Il reste sur votre appareil et n'est pas envoyé sur un serveur.</li>
+        <li><strong>Ajoutez votre texte</strong> avec l'outil Texte : cliquez dans chaque emplacement, tapez, puis réglez la taille pour que tout tienne sans dépasser. Pour une case à cocher, tapez un « X » dans la case.</li>
+        <li><strong>Ajoutez la date</strong> avec l'outil « Date », près de la signature, et le lieu si le modèle le prévoit.</li>
+        <li><strong>Signez</strong> avec l'outil <a href="signer-pdf.html">Signer un PDF</a> : dessinez votre signature, tapez-la ou importez-en une image, puis glissez-la à l'endroit prévu, juste sous le texte. Sur un smartphone, la démarche est identique (voir <a href="signer-pdf-telephone.html">signer sur téléphone</a>).</li>
+        <li>Téléchargez le PDF, puis <strong>rouvrez-le</strong> pour vérifier que tout y figure : le fichier téléchargé est une nouvelle copie, votre original n'est pas modifié.</li>
+      </ol>
+      <p>Pensez à télécharger avant de fermer la page : le travail n'est conservé nulle part ailleurs.</p>` },
+    { id: 'signature', h2: 'Où et comment placer la signature', html: `
+      <ul>
+        <li>Placez-la <strong>sous la mention finale</strong>, sans recouvrir de texte : une signature qui masque une phrase peut faire refuser la pièce.</li>
+        <li>Si l'attestation fait plusieurs pages, ajoutez vos initiales ou votre signature sur chacune quand l'organisme le demande.</li>
+        <li>Une signature insérée sur un PDF est une <strong>signature électronique simple</strong>. Elle suffit à de nombreux usages courants, mais certains organismes exigent une signature manuscrite scannée, ou un service en ligne dédié. Vérifiez la consigne avant d'envoyer.</li>
+        <li>Si une signature manuscrite est demandée, une photo de votre signature sur papier, importée dans l'outil, peut convenir : voir <a href="guide-signer-pdf-sans-imprimer.html">Signer un PDF sans l'imprimer</a>.</li>
+      </ul>` },
+    { id: 'joindre', h2: "Joindre une pièce d'identité ou des justificatifs", html: `
+      <p>Beaucoup d'attestations doivent être accompagnées d'une copie de pièce d'identité ou d'un justificatif. Dans ce cas :</p>
+      <ul>
+        <li>Photographiez ou scannez la pièce à plat, en pleine lumière, puis transformez-la en PDF avec <a href="jpg-en-pdf.html">JPG en PDF</a>.</li>
+        <li>Ajoutez un filigrane indiquant l'usage et la date, comme l'explique le guide <a href="guide-filigrane-pdf-pieces-identite.html">Ajouter un filigrane sur une pièce d'identité</a> : cela limite les réutilisations. Si l'organisme exige une copie sans ajout, suivez sa consigne.</li>
+        <li>Assemblez l'attestation et ses pièces dans l'ordre demandé avec <a href="fusionner-pdf.html">Fusionner des PDF</a>, ou gardez des fichiers séparés si le site attend un fichier par pièce.</li>
+      </ul>` },
+    { id: 'verifier', h2: 'Vérifications avant envoi', html: `
+      <ul>
+        <li><strong>Identité</strong> : nom, prénom, date de naissance et adresse identiques à ceux de vos autres pièces.</li>
+        <li><strong>Phrase d'attestation</strong> : exacte, sans rature ni texte coupé ; zoomez à 100 % pour relire.</li>
+        <li><strong>Date et signature</strong> présentes, lisibles, au bon endroit.</li>
+        <li><strong>Nom du fichier</strong> clair, par exemple <code>Nom-Prenom-attestation-sur-honneur.pdf</code>.</li>
+        <li><strong>Poids</strong> : si un portail refuse un fichier trop lourd, consultez <a href="guide-reduire-taille-pdf-email.html">Réduire la taille d'un PDF</a>, en gardant à l'esprit que la compression forte transforme les pages en images.</li>
+        <li><strong>Mode d'envoi</strong> : dépôt en ligne, e-mail ou courrier, selon ce que précise l'organisme. Conservez une copie du fichier et la preuve de l'envoi.</li>
+      </ul>
+      <p>Pour l'ensemble des règles de préparation d'une pièce, voir aussi <a href="guide-envoyer-justificatif-pdf-administration.html">Envoyer un justificatif en PDF à une administration</a>.</p>` },
+    { id: 'erreurs', h2: 'Les erreurs qui font refuser une attestation', html: `
+      <ul>
+        <li>Utiliser un <strong>ancien modèle</strong> alors qu'une version plus récente existe.</li>
+        <li>Oublier la <strong>date</strong> ou la <strong>signature</strong>, ou les placer à côté du bloc prévu.</li>
+        <li>Envoyer une <strong>photo penchée ou coupée</strong> plutôt qu'un PDF net.</li>
+        <li>Mélanger l'attestation et des pièces <strong>sans l'ordre demandé</strong>.</li>
+        <li>Joindre une attestation <strong>non signée par la bonne personne</strong> : si un tiers atteste pour vous (hébergeur, employeur), c'est lui qui doit compléter et signer le document.</li>
+      </ul>
+      <p>Dans ce dernier cas, vous pouvez lui envoyer le PDF vierge : il le complète et le signe de son côté, avec les mêmes outils, puis vous le renvoie.</p>` },
+  ],
+  faq: [
+    ["Peut-on signer une attestation sur l'honneur au format PDF ?", "Oui, techniquement : la signature s'ajoute sur le PDF. Mais l'accepter ou non relève de l'organisme destinataire, qui peut exiger une signature manuscrite ou un service en ligne. Consultez sa procédure officielle."],
+    ["Faut-il imprimer l'attestation pour la signer ?", "Pas forcément. Vous pouvez la compléter et la signer à l'écran, puis la télécharger. Si l'organisme exige un original papier, il faudra l'imprimer."],
+    ["Mon attestation est-elle envoyée sur un serveur ?", "Non. Le document est traité dans votre navigateur et n'est pas transmis au site. Pensez à le télécharger avant de fermer la page."],
+    ["Puis-je rédiger l'attestation directement sur le site ?", "Non. Le site complète et signe un PDF existant. Pour un texte libre, rédigez-le dans un traitement de texte, enregistrez-le en PDF, puis signez-le ici."],
+  ],
+  related: ['guide-remplir-formulaire-administratif-pdf.html', 'guide-signer-pdf-sans-imprimer.html', 'guide-envoyer-justificatif-pdf-administration.html'],
 }
 
 ];
