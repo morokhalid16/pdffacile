@@ -815,6 +815,71 @@ export const GUIDES = [
     ["Puis-je rédiger l'attestation directement sur le site ?", "Non. Le site complète et signe un PDF existant. Pour un texte libre, rédigez-le dans un traitement de texte, enregistrez-le en PDF, puis signez-le ici."],
   ],
   related: ['guide-remplir-formulaire-administratif-pdf.html', 'guide-signer-pdf-sans-imprimer.html', 'guide-envoyer-justificatif-pdf-administration.html'],
+},
+{
+  file: 'guide-modifier-texte-pdf.html',
+  cat: 'pages',
+  short: "Modifier le texte d'un PDF gratuitement",
+  title: "Comment modifier le texte d'un PDF gratuitement (sans logiciel)",
+  desc: "Corriger une faute, changer une date ou un montant dans un PDF : modifier le texte directement, ajouter une mention, masquer un passage. Méthode pas à pas et limites.",
+  h1: "Comment modifier le texte d'un PDF gratuitement",
+  lead: "Pour corriger un mot, une date ou un montant dans un PDF, ouvrez-le dans l'éditeur en ligne, cliquez sur le texte à changer, tapez la correction, puis téléchargez le nouveau fichier. Cela fonctionne bien sur les PDF créés par ordinateur ; les documents scannés demandent une autre méthode. Voici les étapes et les pièges à connaître.",
+  tool: ['modifier-pdf.html', 'Modifier mon PDF'],
+  also: ['signer-pdf.html'],
+  sections: [
+    { id: 'type', h2: 'D\'abord : de quel type de PDF s\'agit-il ?', html: `
+      <p>Un PDF peut contenir deux choses très différentes, et la méthode dépend de la vôtre :</p>
+      <ul>
+        <li><strong>Un PDF « texte »</strong> : exporté depuis Word, un logiciel de facturation, un site web… Le texte est réellement présent dans le fichier. Vous pouvez le sélectionner à la souris et le copier. C'est le cas favorable : on peut cliquer sur une phrase et la réécrire.</li>
+        <li><strong>Un PDF « image »</strong> : un scan, ou une photo transformée en PDF. Chaque page est une photo ; il n'y a aucun texte à modifier. Pour corriger quelque chose, il faut recouvrir la zone puis écrire par-dessus (voir plus bas).</li>
+      </ul>
+      <p>Test rapide : essayez de sélectionner un mot avec la souris. S'il se surligne, vous avez un PDF texte. Sinon, c'est une image.</p>` },
+    { id: 'etapes', h2: 'Modifier un texte existant en 5 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="modifier-pdf.html">Modifier un PDF</a> et déposez votre fichier. Il est traité dans votre navigateur et n'est pas envoyé sur un serveur.</li>
+        <li>Choisissez « Modifier le texte », puis passez la souris sur la page : les zones modifiables s'affichent au survol.</li>
+        <li>Cliquez sur la ligne à corriger et tapez votre correction. Gardez des textes de longueur voisine : un mot beaucoup plus long risque de déborder sur son voisin.</li>
+        <li>Relisez la page à 100 % de zoom, en vérifiant que rien ne chevauche le reste.</li>
+        <li>Cliquez sur « Télécharger le PDF modifié ». Le fichier obtenu est une copie : votre original n'est pas touché, ce qui permet de recommencer.</li>
+      </ol>
+      <p>Si une erreur s'est glissée, le bouton « Annuler » permet de revenir en arrière avant de télécharger. Une fois la page fermée, rien n'est conservé : téléchargez avant de partir.</p>` },
+    { id: 'ajouter', h2: 'Ajouter du texte là où il n\'y a rien', html: `
+      <p>Parfois, il ne s'agit pas de corriger mais de compléter : une mention, un numéro de dossier, une précision en marge. Utilisez l'outil « Texte », cliquez à l'endroit voulu et tapez. Vous pouvez régler la police (sans-serif, serif ou machine), la taille, le gras, l'italique et la couleur, puis déplacer ou redimensionner la zone en la sélectionnant.</p>
+      <p>L'outil « Date » insère la date du jour d'un clic, pratique près d'une signature. Pour les formulaires à cases, le guide <a href="guide-remplir-formulaire-administratif-pdf.html">remplir un formulaire administratif en PDF</a> détaille la démarche.</p>` },
+    { id: 'scan', h2: 'Corriger un PDF scanné ou une zone impossible à éditer', html: `
+      <p>Quand le texte ne se sélectionne pas, ou quand il ne reste pas dans le même style après modification, passez par la méthode du recouvrement :</p>
+      <ol>
+        <li>Choisissez l'outil « Effacer » et tracez un rectangle blanc sur le passage à remplacer.</li>
+        <li>Avec l'outil « Texte », écrivez la nouvelle version par-dessus, en ajustant la taille pour qu'elle ressemble à l'original.</li>
+        <li>Vérifiez que le rectangle ne laisse pas dépasser un bout de l'ancien texte, surtout sur un fond coloré (un rectangle blanc se voit sur un fond gris).</li>
+      </ol>
+      <p>Cette technique ne supprime pas toujours la donnée cachée sous le rectangle de manière irréversible dans la structure du fichier. Si vous voulez rendre une information confidentielle, ne comptez pas sur un simple masquage : une fois le fichier prêt, vérifiez-le, et pour un document sensible, privilégiez l'envoi d'une version où l'information n'existe plus (par exemple en refaisant le document à partir de sa source).</p>` },
+    { id: 'honnete', h2: 'Ce que vous pouvez (et ne devriez pas) changer', html: `
+      <p>Modifier un PDF est légitime pour corriger vos propres documents : une faute dans votre CV, une adresse dans votre lettre, un devis que vous avez rédigé. Mais retouchez avec prudence :</p>
+      <ul>
+        <li><strong>Ne modifiez jamais un document émis par un tiers</strong> (bulletin de salaire, avis d'imposition, relevé bancaire, facture d'un fournisseur) pour en changer les chiffres. Présenter un document altéré à une administration, un propriétaire ou une banque peut avoir de graves conséquences. Si une information est fausse, demandez une version corrigée à l'émetteur.</li>
+        <li>Si vous devez cacher un élément personnel (numéro, adresse) pour un usage précis, mieux vaut le signaler franchement qu'effacer sans trace : le <a href="guide-filigrane-pdf-pieces-identite.html">filigrane</a> est une manière claire de limiter les réutilisations d'une pièce d'identité.</li>
+        <li>Certains PDF portent une signature électronique certifiée : toute modification invalide cette signature. Si vous devez changer le contenu, demandez plutôt un nouveau document à l'émetteur.</li>
+      </ul>
+      <p>Ces remarques sont informatives et ne remplacent pas un conseil juridique.</p>` },
+    { id: 'rendu', h2: 'Soigner le rendu final', html: `
+      <ul>
+        <li><strong>Police</strong> : si le texte modifié change d'aspect, essayez les trois familles proposées et ajustez la taille, jusqu'à ce que la ligne se fonde dans le reste.</li>
+        <li><strong>Alignement</strong> : pour un montant ou une colonne, alignez à droite et à gauche en vous aidant d'un zoom élevé, puis dézoomez pour juger l'ensemble.</li>
+        <li><strong>Pages inutiles</strong> : après vos corrections, supprimez ce qui ne sert plus avec <a href="supprimer-page-pdf.html">Supprimer une page</a>.</li>
+        <li><strong>Poids du fichier</strong> : si le résultat est trop lourd pour un envoi, voyez <a href="guide-reduire-taille-pdf-email.html">Réduire la taille d'un PDF</a>.</li>
+        <li><strong>Nom du fichier</strong> : ajoutez « -corrige » ou la date, pour ne pas confondre avec l'original.</li>
+      </ul>` },
+    { id: 'apres', h2: 'Et après la correction ?', html: `
+      <p>Votre PDF est corrigé : il reste à le signer si nécessaire avec <a href="signer-pdf.html">Signer un PDF</a>, ou à l'assembler avec d'autres pièces via <a href="fusionner-pdf.html">Fusionner des PDF</a>. Conservez l'original et la version modifiée, au cas où l'on vous demanderait de justifier la correction.</p>` },
+  ],
+  faq: [
+    ["Peut-on vraiment modifier le texte d'un PDF gratuitement ?", "Oui, quand le PDF contient du vrai texte : l'éditeur du site permet de cliquer sur un passage et de le réécrire, sans inscription. Pour un scan, il faut recouvrir la zone puis écrire par-dessus."],
+    ["Pourquoi la police change-t-elle après ma correction ?", "Le fichier d'origine peut utiliser une police que le navigateur ne retrouve pas à l'identique. Essayez les trois familles proposées (sans-serif, serif, machine) et réglez la taille pour approcher le rendu initial."],
+    ["Mon PDF est protégé par un mot de passe : que faire ?", "Retirez d'abord la protection avec le mot de passe depuis votre lecteur PDF (Imprimer en PDF), puis rouvrez le fichier dans l'outil."],
+    ["Mes documents sont-ils envoyés sur vos serveurs ?", "Non. Le traitement se fait dans votre navigateur et le fichier reste sur votre appareil. Téléchargez le résultat avant de fermer la page."],
+  ],
+  related: ['guide-remplir-formulaire-administratif-pdf.html', 'guide-supprimer-page-pdf.html', 'guide-signer-pdf-sans-imprimer.html'],
 }
 
 ];
