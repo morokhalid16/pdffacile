@@ -880,6 +880,75 @@ export const GUIDES = [
     ["Mes documents sont-ils envoyés sur vos serveurs ?", "Non. Le traitement se fait dans votre navigateur et le fichier reste sur votre appareil. Téléchargez le résultat avant de fermer la page."],
   ],
   related: ['guide-remplir-formulaire-administratif-pdf.html', 'guide-supprimer-page-pdf.html', 'guide-signer-pdf-sans-imprimer.html'],
+},
+{
+  file: 'guide-changer-ordre-pages-pdf.html',
+  cat: 'pages',
+  short: "Changer l'ordre des pages d'un PDF",
+  title: "Comment changer l'ordre des pages d'un PDF (gratuit, en ligne)",
+  desc: "Remettre les pages d'un PDF dans le bon ordre : glisser les miniatures, utiliser les flèches, inverser un scan à l'envers, puis enregistrer le nouveau fichier.",
+  h1: "Changer l'ordre des pages d'un PDF",
+  lead: "Une page est au mauvais endroit, ou votre scan s'est enregistré à l'envers ? Ouvrez le PDF dans l'outil de réorganisation : chaque page apparaît en miniature, vous la faites glisser à sa nouvelle place, puis vous téléchargez le fichier remis en ordre. Voici la marche à suivre, avec les cas qui posent problème.",
+  tool: ['organiser-pdf.html', 'Réorganiser mes pages'],
+  also: ['diviser-pdf.html'],
+  sections: [
+    { id: 'quand', h2: 'Quand a-t-on besoin de réordonner un PDF ?', html: `
+      <p>Les pages d'un PDF se retrouvent rarement dans le bon ordre par hasard. Voici les situations les plus courantes :</p>
+      <ul>
+        <li><strong>Un scan fait page par page</strong> : vous avez numérisé un dossier et la page 4 est passée avant la page 2.</li>
+        <li><strong>Un recto-verso scanné en deux fois</strong> : le scanner à alimentation simple donne d'abord tous les rectos, puis tous les versos, parfois dans l'ordre inverse.</li>
+        <li><strong>Un document assemblé à la hâte</strong> : après avoir <a href="fusionner-pdf.html">fusionné plusieurs PDF</a>, une pièce se trouve au mauvais endroit (la lettre de motivation après le CV, par exemple).</li>
+        <li><strong>Un dossier qui demande un ordre précis</strong> : certaines démarches listent les pièces dans un ordre donné. Lisez les consignes de l'organisme et suivez-les.</li>
+      </ul>` },
+    { id: 'etapes', h2: 'Réorganiser les pages en 5 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="organiser-pdf.html">Pivoter et réorganiser</a> et déposez votre PDF. Il est traité dans votre navigateur et n'est pas envoyé sur un serveur.</li>
+        <li>Repérez, sur la grille de miniatures, la page à déplacer. Zoomez avec votre navigateur si le texte est trop petit pour être lu.</li>
+        <li>Faites glisser la miniature jusqu'à sa nouvelle position. Sur téléphone ou tablette, où le glisser-déposer est moins précis, utilisez les flèches ◀ ▶ sous chaque page pour la décaler d'un cran.</li>
+        <li>Recommencez pour les autres pages, puis parcourez la grille de gauche à droite pour vérifier la séquence complète.</li>
+        <li>Cliquez sur « Télécharger le PDF ». Vous obtenez un nouveau fichier ; l'original reste intact sur votre appareil.</li>
+      </ol>
+      <p>Astuce : si vous devez déplacer beaucoup de pages, commencez par la première position et avancez dans l'ordre. Cela évite de défaire un classement déjà fait.</p>` },
+    { id: 'inverser', h2: 'Inverser tout le document d\'un coup', html: `
+      <p>Quand un document entier est dans l'ordre inverse, par exemple un paquet de feuilles scanné en commençant par la dernière, inutile de tout déplacer à la main. Le bouton « Inverser l'ordre » retourne l'ensemble : la dernière page devient la première.</p>
+      <p>Attention au cas du recto-verso scanné en deux passages. Si vous avez des rectos (1, 3, 5) puis des versos (6, 4, 2), l'inversion seule ne suffit pas, car il faut aussi intercaler les deux séries. Dans ce cas, deux approches fonctionnent :</p>
+      <ul>
+        <li>déplacer les pages une à une jusqu'à obtenir 1, 2, 3, 4, 5, 6 ;</li>
+        <li>ou, plus rapide sur un long document, extraire les pages dans l'ordre voulu avec l'outil <a href="diviser-pdf.html">Diviser un PDF</a>, en saisissant par exemple « 1, 6, 2, 5, 3, 4 » : les pages sont reprises dans l'ordre que vous écrivez.</li>
+      </ul>
+      <p>Faites un essai sur un document de quelques pages avant de traiter un gros dossier, pour être sûr de la logique de votre scanner. Notez sur un papier l'ordre voulu avant de commencer (par exemple « 1, 2, 3, 4, 5, 6 ») et cochez au fur et à mesure : sur vingt pages, on s'y perd vite sans repère, et un contrôle final page par page évite les mauvaises surprises une fois le fichier envoyé.</p>` },
+    { id: 'orientation', h2: 'Profiter de l\'écran pour corriger aussi le reste', html: `
+      <p>Comme vous avez toutes les pages sous les yeux, c'est le bon moment pour traiter les autres défauts :</p>
+      <ul>
+        <li><strong>Une page couchée ou à l'envers</strong> : cliquez sur les boutons de rotation sous la miniature (voir le guide <a href="guide-pivoter-page-pdf.html">faire pivoter une page d'un PDF</a>).</li>
+        <li><strong>Une page blanche ou en double</strong> : supprimez-la d'un clic ; elle est grisée et n'apparaîtra pas dans le fichier final. Vous pouvez la restaurer avant de télécharger. Pour le détail, voyez <a href="guide-supprimer-page-pdf.html">supprimer une page d'un PDF</a>.</li>
+        <li><strong>Une page à garder à part</strong> : notez son numéro et utilisez l'extraction pour la sortir dans un fichier séparé.</li>
+      </ul>
+      <p>Le contenu des pages n'est pas modifié : texte et images restent identiques, seule leur position ou leur orientation change.</p>` },
+    { id: 'verifier', h2: 'Vérifier avant d\'envoyer', html: `
+      <p>Un dossier mal ordonné fait mauvaise impression, et un ordre qui ne respecte pas une consigne peut ralentir le traitement. Avant de l'envoyer :</p>
+      <ul>
+        <li><strong>Rouvrez le fichier téléchargé</strong> dans votre lecteur PDF et faites défiler toutes les pages, sans vous fier uniquement aux miniatures.</li>
+        <li><strong>Numérotez les pages</strong> si le document est long : avec <a href="numeroter-pages-pdf.html">Numéroter les pages</a>, l'ordre devient évident pour le lecteur, et une page manquante se repère tout de suite.</li>
+        <li><strong>Contrôlez la cohérence</strong> : une pièce qui se termine à la page suivante, un tableau coupé, une signature en dernière page doivent apparaître au bon endroit.</li>
+        <li><strong>Donnez un nom clair au fichier</strong> (« dossier-complet-ordonne.pdf » plutôt que « scan0003.pdf »).</li>
+        <li><strong>Gardez l'original</strong> au cas où vous devriez refaire l'opération.</li>
+      </ul>` },
+    { id: 'limites', h2: 'Limites à connaître', html: `
+      <ul>
+        <li><strong>PDF protégé par mot de passe</strong> : retirez la protection depuis votre lecteur PDF avant de l'ouvrir dans l'outil.</li>
+        <li><strong>PDF signé électroniquement</strong> : réordonner les pages crée un nouveau fichier, qui ne porte plus la signature certifiée d'origine. Si le document a été signé par un tiers, demandez-lui plutôt la bonne version.</li>
+        <li><strong>Très gros fichiers</strong> : sur un document de plusieurs centaines de pages, la grille peut mettre du temps à s'afficher selon votre appareil. Divisez d'abord le PDF en parties plus petites si besoin.</li>
+        <li><strong>Liens et signets internes</strong> : après un déplacement de pages, les liens internes d'un sommaire peuvent ne plus pointer au bon endroit. Vérifiez-les si votre document en contient.</li>
+      </ul>` },
+  ],
+  faq: [
+    ["Comment déplacer une seule page dans un PDF ?", "Ouvrez le PDF dans l'outil de réorganisation, faites glisser la miniature de la page vers sa nouvelle position (ou utilisez les flèches ◀ ▶), puis téléchargez le fichier."],
+    ["Puis-je réorganiser un PDF sur mon téléphone ?", "Oui. Le glisser-déposer au doigt peut être imprécis : servez-vous plutôt des flèches sous chaque page pour la décaler pas à pas."],
+    ["L'ordre d'origine est-il conservé quelque part ?", "Votre fichier de départ n'est pas modifié : vous téléchargez une copie réordonnée. Gardez l'original pour pouvoir recommencer."],
+    ["Mes documents sont-ils envoyés sur vos serveurs ?", "Non. Le traitement se fait dans votre navigateur et le fichier reste sur votre appareil. Téléchargez le résultat avant de fermer la page."],
+  ],
+  related: ['guide-pivoter-page-pdf.html', 'guide-fusionner-plusieurs-pdf.html', 'guide-numeroter-pages-pdf.html'],
 }
 
 ];
