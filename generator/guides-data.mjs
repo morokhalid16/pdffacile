@@ -949,6 +949,74 @@ export const GUIDES = [
     ["Mes documents sont-ils envoyés sur vos serveurs ?", "Non. Le traitement se fait dans votre navigateur et le fichier reste sur votre appareil. Téléchargez le résultat avant de fermer la page."],
   ],
   related: ['guide-pivoter-page-pdf.html', 'guide-fusionner-plusieurs-pdf.html', 'guide-numeroter-pages-pdf.html'],
+},
+{
+  file: 'guide-convertir-photo-jpg-en-pdf.html',
+  cat: 'convertir',
+  short: 'Convertir une photo (JPG) en PDF',
+  title: 'Comment convertir une photo JPG en PDF (gratuit, sur téléphone)',
+  desc: "Transformer une ou plusieurs photos JPG ou PNG en un seul PDF depuis votre téléphone : étapes, ordre des pages, formats acceptés (pas HEIC) et poids du fichier.",
+  h1: 'Convertir une photo JPG en PDF',
+  lead: "Vous avez pris un document en photo et on vous demande un PDF ? Ouvrez l'outil JPG en PDF, ajoutez vos photos, mettez-les dans l'ordre et téléchargez le fichier : chaque image devient une page. Voici la marche à suivre, avec les pièges à éviter (format de photo, poids, lisibilité).",
+  tool: ['jpg-en-pdf.html', 'Convertir mes photos en PDF'],
+  also: ['fusionner-pdf.html'],
+  sections: [
+    { id: 'pourquoi', h2: 'Pourquoi passer d\'une photo à un PDF ?', html: `
+      <p>Un site de démarches, un employeur ou une agence demande souvent un PDF plutôt qu'une image. Les raisons sont pratiques :</p>
+      <ul>
+        <li><strong>Un seul fichier</strong> au lieu de six photos qui arrivent dans le désordre.</li>
+        <li><strong>Un format lisible partout</strong> : un PDF s'ouvre de la même façon sur un ordinateur, un téléphone ou une imprimante.</li>
+        <li><strong>Une mise en page propre</strong> : chaque image est placée sur une page A4, ce qui évite les documents découpés ou trop grands à l'impression.</li>
+        <li><strong>Un champ de dépôt qui n'accepte que le PDF</strong> : c'est fréquent sur les formulaires en ligne.</li>
+      </ul>
+      <p>Si vous préparez un dossier précis, comme une location, le guide <a href="guide-photos-justificatifs-pdf-dossier-location.html">regrouper ses justificatifs en un seul PDF</a> détaille les pièces habituelles. Ici, on s'intéresse à la conversion elle-même, quel que soit le document.</p>` },
+    { id: 'photographier', h2: 'Bien prendre la photo avant de convertir', html: `
+      <p>La conversion ne rattrape pas une mauvaise image : le PDF contiendra exactement ce que montre la photo. Quelques gestes simples font la différence :</p>
+      <ul>
+        <li>Posez le document à plat, sur une surface unie, dans une pièce bien éclairée. Évitez le flash, qui crée un reflet blanc sur le papier brillant.</li>
+        <li>Tenez le téléphone parallèlement à la feuille, au-dessus, pour que les lignes restent droites.</li>
+        <li>Cadrez toute la page, sans couper les bords ni laisser un doigt dans le champ.</li>
+        <li>Zoomez sur la photo dans votre galerie : si vous ne pouvez pas lire un chiffre ou un nom, la personne qui recevra le PDF ne le pourra pas non plus. Refaites la photo.</li>
+        <li>Prenez la photo <strong>dans le bon sens</strong> : l'outil ne fait pas pivoter les images, une photo couchée restera couchée dans le PDF.</li>
+      </ul>` },
+    { id: 'etapes', h2: 'Convertir en 5 étapes', html: `
+      <ol>
+        <li>Ouvrez l'outil <a href="jpg-en-pdf.html">JPG en PDF</a> dans le navigateur de votre téléphone (Safari, Chrome…) ou de votre ordinateur.</li>
+        <li>Appuyez sur « Choisir des images » et sélectionnez vos photos dans la galerie ou dans le dossier Téléchargements. Vous pouvez en ajouter plusieurs d'un coup, puis d'autres ensuite.</li>
+        <li>Vérifiez l'ordre de la liste et déplacez les images par glisser-déposer si besoin : l'ordre de la liste sera l'ordre des pages.</li>
+        <li>Cliquez sur « Créer le PDF ». Chaque image est placée sur une page A4, en portrait ou en paysage selon sa forme, sans être déformée ni rognée, avec une petite marge.</li>
+        <li>Téléchargez le fichier, puis ouvrez-le pour parcourir toutes les pages avant de l'envoyer.</li>
+      </ol>
+      <p>Le traitement a lieu dans votre navigateur : vos photos ne sont pas envoyées sur un serveur, ce qui compte quand elles montrent une pièce d'identité ou un document bancaire.</p>` },
+    { id: 'formats', h2: 'Quels formats de photo sont acceptés ?', html: `
+      <p>L'outil accepte les images <strong>JPG (JPEG) et PNG</strong>. C'est le cas de la plupart des photos et des captures d'écran. Deux points demandent de l'attention :</p>
+      <ul>
+        <li><strong>Les photos HEIC des iPhone</strong> : selon les réglages, un iPhone enregistre en HEIC, un format que l'outil ne lit pas. Dans Réglages &gt; Appareil photo &gt; Formats, choisir « Le plus compatible » fait enregistrer les prochaines photos en JPG. Pour une photo déjà prise, l'exporter ou la partager depuis l'app Photos produit souvent un JPG ; vérifiez l'extension du fichier obtenu.</li>
+        <li><strong>Les autres formats (WebP par exemple)</strong> : ils ne sont pas pris en charge. Ouvrez l'image, faites-en une capture d'écran ou réenregistrez-la en JPG ou PNG.</li>
+      </ul>
+      <p>Si votre document existe déjà en PDF, vous pouvez le déposer dans la même liste que vos images : l'outil mélange photos et PDF et les assemble dans l'ordre choisi.</p>` },
+    { id: 'poids', h2: 'Garder un fichier assez léger', html: `
+      <p>Les photos récentes sont très détaillées, donc lourdes. Un PDF de quelques photos peut vite dépasser la limite d'une messagerie ou d'un formulaire en ligne. Si le fichier est trop gros, utilisez <a href="compresser-pdf.html">Compresser un PDF</a>, puis rouvrez le résultat pour vérifier que le texte reste lisible. Le guide <a href="guide-reduire-taille-pdf-email.html">réduire la taille d'un PDF pour l'envoyer par e-mail</a> explique comment choisir le niveau de compression.</p>
+      <p>Autre option avant conversion : si vous avez pris dix photos du même document, ne gardez que la meilleure de chaque page.</p>` },
+    { id: 'apres', h2: 'Et après la conversion ?', html: `
+      <ul>
+        <li><strong>Une page en trop ou en double</strong> : retirez-la avec <a href="supprimer-page-pdf.html">Supprimer une page</a> plutôt que de tout refaire.</li>
+        <li><strong>Pages à renuméroter ou à signaler</strong> : <a href="numeroter-pages-pdf.html">Numéroter les pages</a> aide le destinataire à s'y retrouver dans un dossier long.</li>
+        <li><strong>Une signature ou une date à ajouter</strong> : <a href="signer-pdf.html">Signer un PDF</a> permet de poser la signature sur la page voulue.</li>
+        <li><strong>Une copie de pièce d'identité à protéger</strong> : une mention en filigrane précisant l'usage du document limite les réutilisations. Voir le guide sur le <a href="guide-filigrane-pdf-pieces-identite.html">filigrane pour les pièces d'identité</a>.</li>
+        <li><strong>Un nom de fichier clair</strong> : « justificatif-domicile-2026.pdf » vaut mieux que « IMG_4821.pdf ».</li>
+      </ul>` },
+    { id: 'limites', h2: 'Ce que l\'outil ne fait pas', html: `
+      <p>Pour rester honnête sur ses limites : la conversion place les images telles quelles dans le PDF. Elle ne redresse pas une photo prise de travers, n'améliore pas la luminosité et ne reconnaît pas le texte : le PDF obtenu est composé d'images, on ne peut donc pas y sélectionner ou copier les mots. Si un destinataire exige un document « avec texte reconnaissable », il faudra passer par un autre logiciel. Quant à savoir si une administration ou un propriétaire accepte telle ou telle copie, c'est à lui de le préciser : consultez ses consignes.</p>` },
+  ],
+  faq: [
+    ["Comment convertir une photo de mon téléphone en PDF ?", "Ouvrez l'outil JPG en PDF dans le navigateur du téléphone, choisissez la photo dans votre galerie, cliquez sur « Créer le PDF » puis téléchargez le fichier. Il est enregistré dans vos fichiers."],
+    ["Puis-je mettre plusieurs photos dans un seul PDF ?", "Oui. Ajoutez toutes les images, organisez-les par glisser-déposer : chaque image devient une page, dans l'ordre de la liste."],
+    ["Pourquoi ma photo iPhone n'est-elle pas acceptée ?", "Elle est probablement au format HEIC, que l'outil ne lit pas. Choisissez « Le plus compatible » dans les réglages de l'appareil photo ou exportez la photo en JPG, puis réessayez."],
+    ["La qualité de la photo est-elle réduite ?", "L'image est placée sur une page A4 sans déformation ni rognage. Si le PDF est trop lourd, vous pouvez le compresser ensuite, en vérifiant la lisibilité."],
+    ["Mes photos sont-elles envoyées sur vos serveurs ?", "Non. La conversion se fait dans votre navigateur et les images restent sur votre appareil."],
+  ],
+  related: ['guide-photos-justificatifs-pdf-dossier-location.html', 'guide-reduire-taille-pdf-email.html', 'guide-fusionner-plusieurs-pdf.html'],
 }
 
 ];
